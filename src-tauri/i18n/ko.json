@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "settings_ellipsis": "설정…",
+    "check_for_updates": "업데이트 확인…",
+    "lock_now": "보관소 닫기",
+    "file": "파일",
+    "compose": "작성",
+    "save_file": "파일 저장…",
+    "close_file": "파일 닫기",
+    "edit": "편집",
+    "find": "찾기…",
+    "view": "보기",
+    "inbox": "받은함",
+    "sent": "보낸함",
+    "explorer": "탐색기",
+    "identities": "아이덴티티",
+    "settings": "설정",
+    "drafts": "초안",
+    "contacts": "연락처",
+    "verify": "검증",
+    "palette": "명령 팔레트…",
+    "toggle_theme": "테마 전환",
+    "reload": "새로고침",
+    "window": "윈도우",
+    "help": "도움말",
+    "standard": "Label 309 표준",
+    "github": "GitHub",
+    "undo": "실행 취소",
+    "redo": "다시 실행",
+    "cut": "잘라내기",
+    "copy": "복사",
+    "paste": "붙여넣기",
+    "select_all": "모두 선택",
+    "about": "{app}에 관하여",
+    "services": "서비스",
+    "hide": "{app} 가리기",
+    "hide_others": "기타 가리기",
+    "show_all": "모두 보기",
+    "quit": "{app} 종료",
+    "minimize": "최소화",
+    "maximize": "최대화",
+    "zoom": "확대/축소",
+    "close_window": "윈도우 닫기"
+  },
+  "confirm": {
+    "remove_provider": {
+      "title": "게이트웨이 제거",
+      "message": "이 게이트웨이 연결과 이 기기에 저장된 키를 제거하시겠습니까?"
+    },
+    "remove_unanswered_provider": {
+      "title": "게이트웨이 제거",
+      "message": "이 게이트웨이는 전송된 기록이 어떻게 되었는지 아직 알려 주지 않았습니다. 게이트웨이를 제거하면 그 기록이 게시되었는지 앱에서 확인할 수 없습니다. 그래도 연결과 저장된 키를 제거하시겠습니까?"
+    },
+    "save_gateway_key": {
+      "title": "게이트웨이 키 저장",
+      "message": "이 게이트웨이의 API 키를 시스템 키체인에 저장하시겠습니까?"
+    },
+    "remove_gateway_key": {
+      "title": "게이트웨이 키 제거",
+      "message": "이 게이트웨이의 API 키를 시스템 키체인에서 제거하시겠습니까?"
+    },
+    "create_identity": {
+      "title": "아이덴티티 생성",
+      "message": "이 보관소에 새 아이덴티티를 생성하시겠습니까?"
+    },
+    "import_identity": {
+      "title": "아이덴티티 가져오기",
+      "message": "시드에서 아이덴티티를 이 보관소로 가져오시겠습니까?"
+    },
+    "archive_identity": {
+      "title": "아이덴티티 보관",
+      "message": "이 아이덴티티를 보관하시겠습니까?"
+    },
+    "restore_identity": {
+      "title": "아이덴티티 복원",
+      "message": "이 아이덴티티를 보관함에서 복원하시겠습니까?"
+    },
+    "rename_identity": {
+      "title": "아이덴티티 이름 변경",
+      "message": "이 아이덴티티의 이름을 변경하시겠습니까?"
+    },
+    "export_seed": {
+      "title": "시드 백업 내보내기",
+      "message": "이 아이덴티티의 비밀 시드를 파일로 저장하시겠습니까? 이 파일을 가진 사람은 누구나 이 아이덴티티를 사용할 수 있습니다."
+    },
+    "reveal_seed": {
+      "title": "시드 표시",
+      "message": "이 아이덴티티의 비밀 시드를 화면에 표시하시겠습니까? 이를 본 사람은 누구나 이 아이덴티티를 사용할 수 있습니다."
+    },
+    "change_vault_protection": {
+      "title": "보관소 보호 변경",
+      "message": "이 보관소의 보호 방식을 변경하시겠습니까? 모든 아이덴티티가 다시 암호화됩니다."
+    },
+    "accept_older_vault": {
+      "title": "이전 보관소 열기",
+      "message": "이 보관소는 이 기기에서 마지막으로 사용한 것보다 오래되었습니다. 그 이후에 추가한 아이덴티티는 들어 있지 않습니다. 그래도 여시겠습니까?"
+    },
+    "accept_unknown_vault": {
+      "title": "확인 없이 보관소 열기",
+      "message": "지금은 시스템 키체인을 읽을 수 없어 이 보관소가 최신 버전인지 확인할 수 없습니다. 오래된 사본이라면 그 이후에 추가한 아이덴티티는 들어 있지 않습니다. 그래도 여시겠습니까?"
+    },
+    "set_vault_aside": {
+      "title": "새 보관소 시작",
+      "message": "현재 보관소를 따로 옮기고 빈 보관소로 시작하시겠습니까? 이전 파일은 앱의 데이터 폴더에 남습니다. 아이덴티티는 각 시드 백업이나 아이덴티티가 포함된 앱 백업으로만 복원할 수 있습니다."
+    },
+    "save_file": {
+      "title": "파일 저장",
+      "message": "이 복호화된 파일을 디스크에 저장하시겠습니까?"
+    },
+    "save_unsafe_file": {
+      "title": "파일 저장",
+      "message": "이 파일 형식은 안전하지 않을 수 있습니다(실행 파일이거나 인식되지 않는 형식입니다). 그래도 디스크에 저장하시겠습니까?"
+    },
+    "save_public_file": {
+      "title": "파일 저장",
+      "message": "이 파일을 디스크에 저장하시겠습니까?"
+    },
+    "save_archive": {
+      "title": "비밀이 포함된 백업 저장",
+      "message": "아이덴티티 또는 게이트웨이의 API 키를 지정한 암호문구로 암호화된 파일에 저장하시겠습니까? 파일과 암호문구를 모두 가진 사람은 누구나 이를 사용할 수 있습니다."
+    },
+    "import_archive": {
+      "title": "백업에서 복원",
+      "message": "이 백업의 아이덴티티 또는 API 키를 보관소와 시스템 키체인에 추가하시겠습니까?"
+    }
+  },
+  "file_filter": {
+    "seed_backup": "시드 백업",
+    "decrypted_file": "복호화된 파일",
+    "inclusion_certificate": "포함 증명서",
+    "label309_record": "Label 309 기록",
+    "public_file": "파일",
+    "merkle_manifest": "해시 목록",
+    "archive": "CardanoWall 백업"
+  },
+  "notification": {
+    "record": "새 기록이 도착했습니다",
+    "records": "새 기록이 여러 개 도착했습니다",
+    "record_for": "{label}에 새 기록이 도착했습니다",
+    "records_for": "{label}에 새 기록이 여러 개 도착했습니다",
+    "not_published": "기록을 게시하지 못했습니다",
+    "publication_stopped": "게시가 멈췄으며 확인이 필요합니다"
+  },
+  "seed_file": {
+    "title": "CardanoWall 아이덴티티 시드 백업",
+    "intro": "이 파일은 하나의 CardanoWall 아이덴티티에 대한 백업입니다. 아래의 시드로 이 아이덴티티와 봉인된 받은함 콘텐츠를 복구할 수 있습니다. 이 파일을 비공개로 보관하십시오.",
+    "label": "레이블",
+    "fingerprint": "지문",
+    "created": "생성일",
+    "public_header": "공개: 공유해도 안전",
+    "public_intro": "이것들은 다른 사람에게 당신의 아이덴티티를 나타냅니다. 공유해도 안전하며, 비밀은 아무것도 드러내지 않습니다.",
+    "post_quantum_address": "양자 내성 수신 주소(X-Wing, 기본값):",
+    "classical_address": "클래식 수신 주소(X25519):",
+    "signing_key": "서명 공개 키(Ed25519):",
+    "secret_header": "비밀: 절대 공유하지 마십시오",
+    "secret_warning": "이 시드를 가진 사람은 누구나 이 아이덴티티를 제어할 수 있습니다. 절대 공유하지 말고, 웹사이트에 붙여넣지 말며, 이 파일은 당신만 접근할 수 있는 곳에 보관하십시오. 잃어버리면 복구할 방법이 없습니다.",
+    "seed": "아이덴티티 시드:"
+  }
+}

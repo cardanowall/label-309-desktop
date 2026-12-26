@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "settings_ellipsis": "Einstellungen…",
+    "check_for_updates": "Nach Updates suchen…",
+    "lock_now": "Tresor schließen",
+    "file": "Datei",
+    "compose": "Verfassen",
+    "save_file": "Datei speichern…",
+    "close_file": "Datei schließen",
+    "edit": "Bearbeiten",
+    "find": "Suchen…",
+    "view": "Ansicht",
+    "inbox": "Inbox",
+    "sent": "Gesendet",
+    "explorer": "Explorer",
+    "identities": "Identitäten",
+    "settings": "Einstellungen",
+    "drafts": "Entwürfe",
+    "contacts": "Kontakte",
+    "verify": "Verifizieren",
+    "palette": "Befehlspalette…",
+    "toggle_theme": "Design wechseln",
+    "reload": "Neu laden",
+    "window": "Fenster",
+    "help": "Hilfe",
+    "standard": "Label 309 Standard",
+    "github": "GitHub",
+    "undo": "Widerrufen",
+    "redo": "Wiederholen",
+    "cut": "Ausschneiden",
+    "copy": "Kopieren",
+    "paste": "Einfügen",
+    "select_all": "Alles auswählen",
+    "about": "Über {app}",
+    "services": "Dienste",
+    "hide": "{app} ausblenden",
+    "hide_others": "Andere ausblenden",
+    "show_all": "Alle einblenden",
+    "quit": "{app} beenden",
+    "minimize": "Minimieren",
+    "maximize": "Maximieren",
+    "zoom": "Zoomen",
+    "close_window": "Fenster schließen"
+  },
+  "confirm": {
+    "remove_provider": {
+      "title": "Gateway entfernen",
+      "message": "Diese Gateway-Verbindung und ihren gespeicherten Schlüssel von diesem Gerät entfernen?"
+    },
+    "remove_unanswered_provider": {
+      "title": "Gateway entfernen",
+      "message": "Dieses Gateway hat noch nicht mitgeteilt, was aus einem dorthin gesendeten Datensatz geworden ist. Ohne das Gateway kann die App nicht herausfinden, ob er veröffentlicht wurde. Verbindung und gespeicherten Schlüssel trotzdem entfernen?"
+    },
+    "save_gateway_key": {
+      "title": "Gateway-Schlüssel speichern",
+      "message": "Den API-Schlüssel dieses Gateways im Systemschlüsselbund speichern?"
+    },
+    "remove_gateway_key": {
+      "title": "Gateway-Schlüssel entfernen",
+      "message": "Den API-Schlüssel dieses Gateways aus dem Systemschlüsselbund entfernen?"
+    },
+    "create_identity": {
+      "title": "Identität erstellen",
+      "message": "Eine neue Identität in diesem Tresor erstellen?"
+    },
+    "import_identity": {
+      "title": "Identität importieren",
+      "message": "Eine Identität aus einem Seed in diesen Tresor importieren?"
+    },
+    "archive_identity": {
+      "title": "Identität archivieren",
+      "message": "Diese Identität archivieren?"
+    },
+    "restore_identity": {
+      "title": "Identität wiederherstellen",
+      "message": "Diese Identität aus dem Archiv wiederherstellen?"
+    },
+    "rename_identity": {
+      "title": "Identität umbenennen",
+      "message": "Diese Identität umbenennen?"
+    },
+    "export_seed": {
+      "title": "Seed-Backup exportieren",
+      "message": "Den geheimen Seed dieser Identität in einer Datei speichern? Wer die Datei hat, kann die Identität verwenden."
+    },
+    "reveal_seed": {
+      "title": "Seed anzeigen",
+      "message": "Den geheimen Seed dieser Identität auf dem Bildschirm anzeigen? Wer ihn sieht, kann die Identität verwenden."
+    },
+    "change_vault_protection": {
+      "title": "Tresorschutz ändern",
+      "message": "Ändern, wie dieser Tresor geschützt ist? Jede Identität wird neu verschlüsselt."
+    },
+    "accept_older_vault": {
+      "title": "Älteren Tresor öffnen",
+      "message": "Dieser Tresor ist älter als der, der zuletzt auf diesem Gerät verwendet wurde. Seitdem hinzugefügte Identitäten fehlen darin. Trotzdem öffnen?"
+    },
+    "accept_unknown_vault": {
+      "title": "Tresor ohne Prüfung öffnen",
+      "message": "Der Schlüsselbund des Systems lässt sich gerade nicht lesen. Deshalb kann die App nicht feststellen, ob dies die neueste Fassung des Tresors ist. In einer älteren Kopie fehlen die später hinzugefügten Identitäten. Trotzdem öffnen?"
+    },
+    "set_vault_aside": {
+      "title": "Neuen Tresor anlegen",
+      "message": "Den bisherigen Tresor beiseitelegen und mit einem leeren beginnen? Die alte Datei bleibt im Datenordner der App. Deine Identitäten kommen nur aus ihren Seed-Backups zurück oder aus einem Backup der App, das sie enthält."
+    },
+    "save_file": {
+      "title": "Datei speichern",
+      "message": "Diese entschlüsselte Datei auf der Festplatte speichern?"
+    },
+    "save_unsafe_file": {
+      "title": "Datei speichern",
+      "message": "Dieser Dateityp ist möglicherweise unsicher (eine ausführbare Datei oder ein unbekanntes Format). Trotzdem auf der Festplatte speichern?"
+    },
+    "save_public_file": {
+      "title": "Datei speichern",
+      "message": "Diese Datei auf der Festplatte speichern?"
+    },
+    "save_archive": {
+      "title": "Backup mit Geheimnissen speichern",
+      "message": "Deine Identitäten oder die API-Schlüssel der Gateways in einer Datei speichern, die mit der gewählten Passphrase verschlüsselt ist? Wer die Datei und die Passphrase hat, kann sie verwenden."
+    },
+    "import_archive": {
+      "title": "Aus Backup wiederherstellen",
+      "message": "Die Identitäten oder API-Schlüssel aus diesem Backup in deinen Tresor und den Systemschlüsselbund übernehmen?"
+    }
+  },
+  "file_filter": {
+    "seed_backup": "Seed-Backup",
+    "decrypted_file": "Entschlüsselte Datei",
+    "inclusion_certificate": "Inklusionszertifikat",
+    "label309_record": "Label 309-Datensatz",
+    "public_file": "Datei",
+    "merkle_manifest": "Liste von Hashes",
+    "archive": "CardanoWall-Backup"
+  },
+  "notification": {
+    "record": "Du hast einen neuen Datensatz",
+    "records": "Du hast neue Datensätze",
+    "record_for": "Neuer Datensatz für {label}",
+    "records_for": "Neue Datensätze für {label}",
+    "not_published": "Ein Datensatz konnte nicht veröffentlicht werden",
+    "publication_stopped": "Eine Veröffentlichung wurde angehalten und wartet auf dich"
+  },
+  "seed_file": {
+    "title": "CardanoWall Identitäts-Seed-Backup",
+    "intro": "Diese Datei ist das Backup für eine CardanoWall-Identität. Mit dem Seed unten lassen sich diese Identität und ihre versiegelten Inbox-Inhalte wiederherstellen. Halte diese Datei privat.",
+    "label": "Bezeichnung",
+    "fingerprint": "Fingerabdruck",
+    "created": "Erstellt",
+    "public_header": "ÖFFENTLICH: sicher teilbar",
+    "public_intro": "Diese identifizieren deine Identität gegenüber anderen. Sie zu teilen ist sicher; sie verraten nichts Geheimes.",
+    "post_quantum_address": "Post-Quanten-Empfangsadresse (X-Wing, Standard):",
+    "classical_address": "Klassische Empfangsadresse (X25519):",
+    "signing_key": "Öffentlicher Signaturschlüssel (Ed25519):",
+    "secret_header": "GEHEIM: niemals teilen",
+    "secret_warning": "Wer diesen Seed hat, kontrolliert diese Identität. Teile ihn niemals, füge ihn nie in eine Website ein und bewahre diese Datei an einem Ort auf, den nur du erreichst. Geht er verloren, gibt es keine Wiederherstellung.",
+    "seed": "Identitäts-Seed:"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "settings_ellipsis": "Settings…",
+    "check_for_updates": "Check for Updates…",
+    "lock_now": "Close Vault",
+    "file": "File",
+    "compose": "Compose",
+    "save_file": "Save File…",
+    "close_file": "Close File",
+    "edit": "Edit",
+    "find": "Find…",
+    "view": "View",
+    "inbox": "Inbox",
+    "sent": "Sent",
+    "explorer": "Explorer",
+    "identities": "Identities",
+    "settings": "Settings",
+    "drafts": "Drafts",
+    "contacts": "Contacts",
+    "verify": "Verify",
+    "palette": "Command Palette…",
+    "toggle_theme": "Toggle Theme",
+    "reload": "Reload",
+    "window": "Window",
+    "help": "Help",
+    "standard": "Label 309 Standard",
+    "github": "GitHub",
+    "undo": "Undo",
+    "redo": "Redo",
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "select_all": "Select All",
+    "about": "About {app}",
+    "services": "Services",
+    "hide": "Hide {app}",
+    "hide_others": "Hide Others",
+    "show_all": "Show All",
+    "quit": "Quit {app}",
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "zoom": "Zoom",
+    "close_window": "Close Window"
+  },
+  "confirm": {
+    "remove_provider": {
+      "title": "Remove gateway",
+      "message": "Remove this gateway connection and its saved key from this device?"
+    },
+    "remove_unanswered_provider": {
+      "title": "Remove gateway",
+      "message": "This gateway has not said yet what became of a record that was sent to it. Without the gateway this app cannot find out whether the record was published. Remove the connection and its saved key anyway?"
+    },
+    "save_gateway_key": {
+      "title": "Save gateway key",
+      "message": "Save this gateway's API key in the system keychain?"
+    },
+    "remove_gateway_key": {
+      "title": "Remove gateway key",
+      "message": "Remove this gateway's API key from the system keychain?"
+    },
+    "create_identity": {
+      "title": "Create identity",
+      "message": "Create a new identity in this vault?"
+    },
+    "import_identity": {
+      "title": "Import identity",
+      "message": "Import an identity from a seed into this vault?"
+    },
+    "archive_identity": {
+      "title": "Archive identity",
+      "message": "Archive this identity?"
+    },
+    "restore_identity": {
+      "title": "Restore identity",
+      "message": "Restore this identity from the archive?"
+    },
+    "rename_identity": {
+      "title": "Rename identity",
+      "message": "Rename this identity?"
+    },
+    "export_seed": {
+      "title": "Export seed backup",
+      "message": "Save this identity's secret seed to a file? Anyone with the file can use the identity."
+    },
+    "reveal_seed": {
+      "title": "Reveal seed",
+      "message": "Show this identity's secret seed on screen? Anyone who sees it can use the identity."
+    },
+    "change_vault_protection": {
+      "title": "Change vault protection",
+      "message": "Change how this vault is protected? Every identity will be re-encrypted."
+    },
+    "accept_older_vault": {
+      "title": "Open the older vault",
+      "message": "This vault is older than the one last used on this device. Identities added since then will be missing. Open it anyway?"
+    },
+    "accept_unknown_vault": {
+      "title": "Open the vault without the check",
+      "message": "The system keychain cannot be read right now, so the app cannot tell whether this is the latest version of the vault. If it is an older copy, identities added since then will be missing. Open it anyway?"
+    },
+    "set_vault_aside": {
+      "title": "Start a new vault",
+      "message": "Move the current vault aside and start with an empty one? The old file stays in the app's data folder. Your identities come back only from their seed backups or from a backup of the app that has them."
+    },
+    "save_file": {
+      "title": "Save file",
+      "message": "Save this decrypted file to disk?"
+    },
+    "save_unsafe_file": {
+      "title": "Save file",
+      "message": "This file type may be unsafe (an executable or unrecognised format). Save it to disk anyway?"
+    },
+    "save_public_file": {
+      "title": "Save file",
+      "message": "Save this file to disk?"
+    },
+    "save_archive": {
+      "title": "Save a backup with secrets",
+      "message": "Save your identities or gateway API keys to a file that is encrypted with the passphrase you chose? Anyone with the file and the passphrase can use them."
+    },
+    "import_archive": {
+      "title": "Restore from a backup",
+      "message": "Add the identities or gateway API keys from this backup to your vault and the system keychain?"
+    }
+  },
+  "file_filter": {
+    "seed_backup": "Seed backup",
+    "decrypted_file": "Decrypted file",
+    "inclusion_certificate": "Inclusion certificate",
+    "label309_record": "Label 309 record",
+    "public_file": "File",
+    "merkle_manifest": "List of hashes",
+    "archive": "CardanoWall backup"
+  },
+  "notification": {
+    "record": "You have a new record",
+    "records": "You have new records",
+    "record_for": "New record for {label}",
+    "records_for": "New records for {label}",
+    "not_published": "A record could not be published",
+    "publication_stopped": "A publication has stopped and is waiting for you"
+  },
+  "seed_file": {
+    "title": "CardanoWall identity seed backup",
+    "intro": "This file is the backup for one CardanoWall identity. The seed at the bottom recovers this identity and its sealed inbox content. Keep this file private.",
+    "label": "Label",
+    "fingerprint": "Fingerprint",
+    "created": "Created",
+    "public_header": "PUBLIC: safe to share",
+    "public_intro": "These identify your identity to others. Sharing them is safe; they reveal nothing secret.",
+    "post_quantum_address": "Post-quantum receiving address (X-Wing, default):",
+    "classical_address": "Classic receiving address (X25519):",
+    "signing_key": "Signing public key (Ed25519):",
+    "secret_header": "SECRET: never share",
+    "secret_warning": "Anyone who has this seed controls this identity. Never share it, never paste it into a website, and store this file somewhere only you can reach. There is no recovery if it is lost.",
+    "seed": "Identity seed:"
+  }
+}

@@ -1,0 +1,27 @@
+# Frontend build output (Vite).
+dist/
+.vite/
+
+# Dependencies.
+node_modules/
+
+# TypeScript incremental-build state.
+*.tsbuildinfo
+
+# Stray tool/runtime logs.
+*.log
+
+# Tauri-generated schemas + permission boilerplate (regenerated on every build).
+src-tauri/gen/
+
+# Local environment overrides.
+*.local
+
+# The dev-only file keychain (debug builds keep vault/provider secrets here
+# instead of the OS keychain, so `cargo tauri dev` never re-prompts). It lives in
+# the OS app-data dir in normal use; this guard also covers a dev who points the
+# app-data dir at the repo. Never committed — it holds the local dev vault KEK.
+dev-keychain.json
+
+# A private key of the updates. It is made outside of this folder, and has no place in it.
+*.key

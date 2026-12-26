@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # A display that is not there has nothing to share memory with.
+  WEBKIT_DISABLE_DMABUF_RENDERER: '1'
+
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/tools
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  app:
+    name: app (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: src-tauri
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/tools
+        with:
+          rust: 'true'
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: src-tauri
+
+      - name: The pages of the app
+        run: pnpm build:frontend
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo clippy --locked --all-targets --features e2e -- -D warnings
+      # They are the same on every system.
+      - name: The licences of what others made
+        if: runner.os == 'Linux'
+        run: node ../scripts/licenses.ts --check
+      # Some of the code is only in a release.
+      - run: cargo clippy --locked --release -- -D warnings
+      - run: cargo test --locked
+
+      # The app itself, as two users have it. See the README.
+      - name: Two users
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} cargo test --locked --features e2e --test journey
+
+      # Installs an app from its package and has it replaced by a newer one.
+      - name: A new version
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} node ../scripts/try-update.ts

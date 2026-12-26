@@ -1,0 +1,203 @@
+# Builds, signs and gives out the version of a tag. RELEASING.md says what has to be there
+# before, and what to do when something goes wrong.
+#
+# The jobs that run the code of other people (compilers, bundlers, hundreds of libraries) have
+# no secret. The key that makes an installed app take a new version is only in a job that
+# installs nothing and runs no code but that of this repository, and which somebody has to allow
+# each time.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      channel: ${{ steps.check.outputs.channel }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - id: check
+        run: |
+          channel=$(node scripts/release.ts check "$GITHUB_REF_NAME")
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+
+  ci:
+    needs: check
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: build (${{ matrix.target }})
+    needs: ci
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-26, target: universal-apple-darwin }
+          - { os: windows-2025, target: x86_64-pc-windows-msvc }
+          # The oldest system that has the webview the app needs: what is built on it runs on
+          # the newer ones.
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/tools
+        with:
+          rust: 'true'
+
+      - name: The other processor of macOS
+        if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: node scripts/release.ts build "$TARGET"
+
+      # What is built is looked at where a user has it. The signature of the app is made without
+      # a certificate and says nothing of who made it. But a Mac with Apple silicon starts
+      # nothing without one, and calls a downloaded app damaged if it is not of all its files.
+      - name: See that macOS can start what is in the disk image
+        if: runner.os == 'macOS'
+        run: |
+          image="$RUNNER_TEMP/image"
+          hdiutil attach "src-tauri/target/$TARGET/release/bundle/dmg/"*.dmg \
+            -readonly -nobrowse -mountpoint "$image"
+          trap 'hdiutil detach "$image"' EXIT
+          codesign --verify --deep --strict --all-architectures --verbose=2 "$image"/*.app
+          lipo "$image"/*.app/Contents/MacOS/cardanowall-desktop -verify_arch arm64 x86_64
+      - name: See that the installer of Windows leaves the app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Get-Item "src-tauri/target/$env:TARGET/release/bundle/nsis/*-setup.exe"
+          $installed = "$env:RUNNER_TEMP\installed"
+          $install = Start-Process $setup -ArgumentList '/S', "/D=$installed" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "the installer ended with $($install.ExitCode)" }
+          if (-not (Test-Path "$installed\cardanowall-desktop.exe")) { throw 'the app is not there' }
+          Start-Process "$installed\uninstall.exe" -ArgumentList '/S' -Wait
+
+      - run: node scripts/release.ts collect "$TARGET" packages
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: built-${{ matrix.target }}
+          path: packages
+          if-no-files-found: error
+          # As long as the jobs after it can be repeated.
+          retention-days: 30
+
+  sign:
+    needs: [check, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Each channel has a key of its own, so that whoever may give out a trial cannot give out
+    # what everybody takes.
+    environment: update-signing-${{ needs.check.outputs.channel }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: built-*
+          merge-multiple: true
+          path: packages
+      - name: Sign what the app fetches by itself
+        env:
+          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+          UPDATE_KEY_PASSWORD: ${{ secrets.UPDATE_KEY_PASSWORD }}
+        run: node scripts/release.ts sign "$GITHUB_REF_NAME" packages
+      # The app would refuse what fails here, so it stops before anybody can see it.
+      - run: node scripts/release.ts channel "$GITHUB_REF_NAME" packages checked
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed
+          path: packages
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: signed
+          path: packages
+      - run: cd packages && sha256sum -- * > SHA256SUMS
+      # Before anything is said of these files: they may be others than those that people have.
+      - name: Look what an earlier attempt left
+        id: earlier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          # A draft, or all of it.
+          is_draft=$(gh release list --limit 1000 --json tagName,isDraft \
+            --jq ".[] | select(.tagName == \"$VERSION\") | .isDraft")
+          if [[ "$is_draft" == true ]]; then
+            gh release delete "$VERSION" --yes
+          elif [[ "$is_draft" == false ]]; then
+            gh release download "$VERSION" --pattern SHA256SUMS --dir given-out
+            cmp given-out/SHA256SUMS packages/SHA256SUMS
+            echo "is-whole=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.earlier.outputs.is-whole != 'true'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: packages/SHA256SUMS
+      - name: Give it out
+        if: steps.earlier.outputs.is-whole != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          node scripts/release.ts notes "$VERSION" > notes.md
+          is_trial=$([[ "$VERSION" == *-* ]] && echo true || echo false)
+          gh release create "$VERSION" --draft --verify-tag --title "$VERSION" \
+            --notes-file notes.md --prerelease="$is_trial" packages/*
+          gh release edit "$VERSION" --draft=false
+
+  # Last, when everything the apps are sent for is there.
+  channel:
+    needs: publish
+    uses: ./.github/workflows/channel.yml
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    with:
+      version: ${{ github.ref_name }}

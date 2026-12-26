@@ -1,0 +1,11 @@
+# Normalize line endings to LF across platforms. The Tauri-specta generator
+# emits LF, and the CI bindings-drift gate compares the committed file against a
+# freshly generated one on Windows runners too — a CRLF checkout would make that
+# gate falsely fail. Pinning LF here keeps the whole crate byte-stable for the
+# drift check and for rustfmt/prettier.
+* text=auto eol=lf
+
+# Icon and image assets are binary; never normalize them.
+*.png binary
+*.ico binary
+*.icns binary

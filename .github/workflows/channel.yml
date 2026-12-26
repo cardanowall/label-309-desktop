@@ -1,0 +1,92 @@
+# Says which version is the newest one of its channel. A release does it at its end. Started by
+# hand with the version before, it takes a bad one back: whoever has not installed it yet is
+# not offered it any more. Started with the name of a channel, it leaves no version in it.
+#
+# The files of the channels are in the branch `channels`, where every change of them is a commit,
+# and from there they go to the page of the repository, which the apps ask.
+name: channel
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The tag of a version that was given out (v1.2.0), or a channel to leave empty (stable, beta)
+        required: true
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  channel:
+    runs-on: ubuntu-24.04
+    # Two at once would each put the file of the other back.
+    concurrency:
+      group: channels
+      cancel-in-progress: false
+    timeout-minutes: 15
+    # The name that GitHub has for the page of a repository.
+    environment: github-pages
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Name the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          # Only by hand is a channel put back to an earlier version.
+          BACK: ${{ github.event_name == 'workflow_dispatch' && 'back' || '' }}
+        run: |
+          gh auth setup-git
+          # Only the answer that there is no such branch means that these are the first files.
+          there=0
+          git ls-remote --exit-code origin refs/heads/channels > /dev/null || there=$?
+          if [[ "$there" == 0 ]]; then
+            git fetch --depth 1 origin channels
+            git worktree add -b channels channels FETCH_HEAD
+          elif [[ "$there" == 2 ]]; then
+            git worktree add --orphan -b channels channels
+          else
+            exit "$there"
+          fi
+
+          if [[ "$VERSION" == stable || "$VERSION" == beta ]]; then
+            node scripts/release.ts empty "$VERSION" channels
+          else
+            is_draft=$(gh release view "$VERSION" --json isDraft --jq .isDraft)
+            if [[ "$is_draft" != false ]]; then
+              echo "::error::$VERSION was not given out"
+              exit 1
+            fi
+            gh release download "$VERSION" --dir packages
+            (cd packages && sha256sum --check --strict SHA256SUMS)
+            node scripts/release.ts channel "$VERSION" packages channels "$BACK"
+          fi
+
+          cd channels
+          git add -- *.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit --message "$VERSION"
+          git push origin channels
+      # A repeated job finds what the attempt before it has left, and of two with one name none is
+      # taken.
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: channels
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

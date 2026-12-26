@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "settings_ellipsis": "设置…",
+    "check_for_updates": "检查更新…",
+    "lock_now": "关闭保险库",
+    "file": "文件",
+    "compose": "撰写",
+    "save_file": "保存文件…",
+    "close_file": "关闭文件",
+    "edit": "编辑",
+    "find": "查找…",
+    "view": "显示",
+    "inbox": "收件箱",
+    "sent": "已发送",
+    "explorer": "区块浏览器",
+    "identities": "身份",
+    "settings": "设置",
+    "drafts": "草稿",
+    "contacts": "联系人",
+    "verify": "验证",
+    "palette": "命令面板…",
+    "toggle_theme": "切换主题",
+    "reload": "重新加载",
+    "window": "窗口",
+    "help": "帮助",
+    "standard": "Label 309 标准",
+    "github": "GitHub",
+    "undo": "撤销",
+    "redo": "重做",
+    "cut": "剪切",
+    "copy": "复制",
+    "paste": "粘贴",
+    "select_all": "全选",
+    "about": "关于 {app}",
+    "services": "服务",
+    "hide": "隐藏 {app}",
+    "hide_others": "隐藏其他",
+    "show_all": "全部显示",
+    "quit": "退出 {app}",
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "zoom": "缩放",
+    "close_window": "关闭窗口"
+  },
+  "confirm": {
+    "remove_provider": {
+      "title": "移除网关",
+      "message": "从此设备移除该网关连接及其已保存的密钥？"
+    },
+    "remove_unanswered_provider": {
+      "title": "移除网关",
+      "message": "该网关尚未告知发送给它的一条记录结果如何。移除网关后，应用将无法得知这条记录是否已发布。仍要移除该连接及其已保存的密钥？"
+    },
+    "save_gateway_key": {
+      "title": "保存网关密钥",
+      "message": "将此网关的 API 密钥保存到系统钥匙串？"
+    },
+    "remove_gateway_key": {
+      "title": "移除网关密钥",
+      "message": "从系统钥匙串移除此网关的 API 密钥？"
+    },
+    "create_identity": {
+      "title": "创建身份",
+      "message": "在此保险库中创建一个新身份？"
+    },
+    "import_identity": {
+      "title": "导入身份",
+      "message": "从种子将一个身份导入此保险库？"
+    },
+    "archive_identity": {
+      "title": "归档身份",
+      "message": "归档此身份？"
+    },
+    "restore_identity": {
+      "title": "恢复身份",
+      "message": "从归档中恢复此身份？"
+    },
+    "rename_identity": {
+      "title": "重命名身份",
+      "message": "重命名此身份？"
+    },
+    "export_seed": {
+      "title": "导出种子备份",
+      "message": "将此身份的机密种子保存到文件？任何持有该文件的人都能使用此身份。"
+    },
+    "reveal_seed": {
+      "title": "显示种子",
+      "message": "在屏幕上显示此身份的机密种子？任何看到它的人都能使用此身份。"
+    },
+    "change_vault_protection": {
+      "title": "更改保险库保护方式",
+      "message": "更改此保险库的保护方式？每个身份都将被重新加密。"
+    },
+    "accept_older_vault": {
+      "title": "打开较旧的保险库",
+      "message": "此保险库比本设备上次使用的版本更旧，之后添加的身份不在其中。仍要打开吗？"
+    },
+    "accept_unknown_vault": {
+      "title": "不经检查打开保险库",
+      "message": "目前无法读取系统钥匙串，因此无法确定这是否为保险库的最新版本。如果这是旧副本，之后添加的身份将不在其中。仍要打开吗？"
+    },
+    "set_vault_aside": {
+      "title": "新建保险库",
+      "message": "将当前保险库移到一旁，从空保险库重新开始？旧文件会保留在应用的数据文件夹中。身份只能通过各自的种子备份，或包含这些身份的应用备份来恢复。"
+    },
+    "save_file": {
+      "title": "保存文件",
+      "message": "将此解密文件保存到磁盘？"
+    },
+    "save_unsafe_file": {
+      "title": "保存文件",
+      "message": "此文件类型可能不安全（可执行文件或无法识别的格式）。仍要将其保存到磁盘吗？"
+    },
+    "save_public_file": {
+      "title": "保存文件",
+      "message": "将此文件保存到磁盘？"
+    },
+    "save_archive": {
+      "title": "保存含机密的备份",
+      "message": "将你的身份或网关的 API 密钥保存到用你所选口令加密的文件？任何同时持有该文件和口令的人都能使用它们。"
+    },
+    "import_archive": {
+      "title": "从备份恢复",
+      "message": "将此备份中的身份或 API 密钥添加到你的保险库和系统钥匙串？"
+    }
+  },
+  "file_filter": {
+    "seed_backup": "种子备份",
+    "decrypted_file": "解密文件",
+    "inclusion_certificate": "包含证书",
+    "label309_record": "Label 309 记录",
+    "public_file": "文件",
+    "merkle_manifest": "哈希列表",
+    "archive": "CardanoWall 备份"
+  },
+  "notification": {
+    "record": "你收到一条新记录",
+    "records": "你收到多条新记录",
+    "record_for": "{label} 收到一条新记录",
+    "records_for": "{label} 收到多条新记录",
+    "not_published": "有一条记录未能发布",
+    "publication_stopped": "有一项发布已停止，正等待你处理"
+  },
+  "seed_file": {
+    "title": "CardanoWall 身份种子备份",
+    "intro": "此文件是一个 CardanoWall 身份的备份。用末尾的种子可以恢复此身份及其密封收件箱内容。请将此文件保密。",
+    "label": "标签",
+    "fingerprint": "指纹",
+    "created": "创建时间",
+    "public_header": "公开：可安全分享",
+    "public_intro": "它们向他人标识你的身份。分享它们是安全的，不会泄露任何机密。",
+    "post_quantum_address": "抗量子接收地址（X-Wing，默认）：",
+    "classical_address": "传统接收地址（X25519）：",
+    "signing_key": "签名公钥（Ed25519）：",
+    "secret_header": "机密：切勿分享",
+    "secret_warning": "任何持有此种子的人都能控制此身份。切勿分享它，切勿将它粘贴到任何网站，并将此文件保存在只有你能访问的地方。一旦丢失，将无法恢复。",
+    "seed": "身份种子："
+  }
+}

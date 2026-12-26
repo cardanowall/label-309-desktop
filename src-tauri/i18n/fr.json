@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "settings_ellipsis": "Paramètres…",
+    "check_for_updates": "Rechercher les mises à jour…",
+    "lock_now": "Fermer le coffre-fort",
+    "file": "Fichier",
+    "compose": "Composer",
+    "save_file": "Enregistrer le fichier…",
+    "close_file": "Fermer le fichier",
+    "edit": "Édition",
+    "find": "Rechercher…",
+    "view": "Présentation",
+    "inbox": "Boîte de réception",
+    "sent": "Envoyés",
+    "explorer": "Explorateur",
+    "identities": "Identités",
+    "settings": "Paramètres",
+    "drafts": "Brouillons",
+    "contacts": "Contacts",
+    "verify": "Vérifier",
+    "palette": "Palette de commandes…",
+    "toggle_theme": "Changer de thème",
+    "reload": "Recharger",
+    "window": "Fenêtre",
+    "help": "Aide",
+    "standard": "Standard Label 309",
+    "github": "GitHub",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "cut": "Couper",
+    "copy": "Copier",
+    "paste": "Coller",
+    "select_all": "Tout sélectionner",
+    "about": "À propos de {app}",
+    "services": "Services",
+    "hide": "Masquer {app}",
+    "hide_others": "Masquer les autres",
+    "show_all": "Tout afficher",
+    "quit": "Quitter {app}",
+    "minimize": "Réduire",
+    "maximize": "Agrandir",
+    "zoom": "Réduire/agrandir",
+    "close_window": "Fermer la fenêtre"
+  },
+  "confirm": {
+    "remove_provider": {
+      "title": "Supprimer la passerelle",
+      "message": "Supprimer cette connexion à la passerelle et sa clé enregistrée de cet appareil ?"
+    },
+    "remove_unanswered_provider": {
+      "title": "Supprimer la passerelle",
+      "message": "Cette passerelle n’a pas encore dit ce qu’est devenu un enregistrement qui lui a été envoyé. Sans elle, l’application ne pourra pas savoir s’il a été publié. Supprimer quand même la connexion et sa clé enregistrée ?"
+    },
+    "save_gateway_key": {
+      "title": "Enregistrer la clé de la passerelle",
+      "message": "Enregistrer la clé API de cette passerelle dans le trousseau du système ?"
+    },
+    "remove_gateway_key": {
+      "title": "Supprimer la clé de la passerelle",
+      "message": "Supprimer la clé API de cette passerelle du trousseau du système ?"
+    },
+    "create_identity": {
+      "title": "Créer une identité",
+      "message": "Créer une nouvelle identité dans ce coffre-fort ?"
+    },
+    "import_identity": {
+      "title": "Importer une identité",
+      "message": "Importer une identité depuis une seed dans ce coffre-fort ?"
+    },
+    "archive_identity": {
+      "title": "Archiver l’identité",
+      "message": "Archiver cette identité ?"
+    },
+    "restore_identity": {
+      "title": "Restaurer l’identité",
+      "message": "Restaurer cette identité depuis les archives ?"
+    },
+    "rename_identity": {
+      "title": "Renommer l’identité",
+      "message": "Renommer cette identité ?"
+    },
+    "export_seed": {
+      "title": "Exporter la sauvegarde de la seed",
+      "message": "Enregistrer la seed secrète de cette identité dans un fichier ? Quiconque possède le fichier peut utiliser l’identité."
+    },
+    "reveal_seed": {
+      "title": "Afficher la seed",
+      "message": "Afficher la seed secrète de cette identité à l’écran ? Quiconque la voit peut utiliser l’identité."
+    },
+    "change_vault_protection": {
+      "title": "Modifier la protection du coffre-fort",
+      "message": "Modifier la protection de ce coffre-fort ? Chaque identité sera rechiffrée."
+    },
+    "accept_older_vault": {
+      "title": "Ouvrir le coffre-fort plus ancien",
+      "message": "Ce coffre-fort est plus ancien que le dernier utilisé sur cet appareil. Les identités ajoutées depuis seront absentes. L’ouvrir quand même ?"
+    },
+    "accept_unknown_vault": {
+      "title": "Ouvrir le coffre-fort sans vérification",
+      "message": "Le trousseau du système est illisible pour le moment : l’application ne peut pas savoir s’il s’agit de la dernière version du coffre-fort. Dans une copie plus ancienne, les identités ajoutées depuis seront absentes. L’ouvrir quand même ?"
+    },
+    "set_vault_aside": {
+      "title": "Commencer un nouveau coffre-fort",
+      "message": "Mettre de côté le coffre-fort actuel et repartir d’un coffre-fort vide ? L’ancien fichier reste dans le dossier de données de l’application. Vos identités ne peuvent être récupérées qu’à partir des sauvegardes de leurs seeds ou d’une sauvegarde de l’application qui les contient."
+    },
+    "save_file": {
+      "title": "Enregistrer le fichier",
+      "message": "Enregistrer ce fichier déchiffré sur le disque ?"
+    },
+    "save_unsafe_file": {
+      "title": "Enregistrer le fichier",
+      "message": "Ce type de fichier peut être dangereux (un exécutable ou un format non reconnu). L’enregistrer quand même sur le disque ?"
+    },
+    "save_public_file": {
+      "title": "Enregistrer le fichier",
+      "message": "Enregistrer ce fichier sur le disque ?"
+    },
+    "save_archive": {
+      "title": "Enregistrer une sauvegarde avec des secrets",
+      "message": "Enregistrer vos identités ou les clés API des passerelles dans un fichier chiffré avec la phrase secrète que vous avez choisie ? Quiconque possède le fichier et la phrase secrète pourra les utiliser."
+    },
+    "import_archive": {
+      "title": "Restaurer à partir d’une sauvegarde",
+      "message": "Ajouter les identités ou les clés API de cette sauvegarde à votre coffre-fort et au trousseau du système ?"
+    }
+  },
+  "file_filter": {
+    "seed_backup": "Sauvegarde de seed",
+    "decrypted_file": "Fichier déchiffré",
+    "inclusion_certificate": "Certificat d’inclusion",
+    "label309_record": "Enregistrement Label 309",
+    "public_file": "Fichier",
+    "merkle_manifest": "Liste de hashs",
+    "archive": "Sauvegarde CardanoWall"
+  },
+  "notification": {
+    "record": "Vous avez reçu un nouvel enregistrement",
+    "records": "Vous avez reçu de nouveaux enregistrements",
+    "record_for": "Nouvel enregistrement pour {label}",
+    "records_for": "Nouveaux enregistrements pour {label}",
+    "not_published": "Un enregistrement n’a pas pu être publié",
+    "publication_stopped": "Une publication s’est arrêtée et vous attend"
+  },
+  "seed_file": {
+    "title": "Sauvegarde de seed d’identité CardanoWall",
+    "intro": "Ce fichier est la sauvegarde d’une identité CardanoWall. La seed ci-dessous permet de récupérer cette identité et le contenu scellé de sa boîte de réception. Gardez ce fichier privé.",
+    "label": "Libellé",
+    "fingerprint": "Empreinte",
+    "created": "Créée",
+    "public_header": "PUBLIC : partage sans risque",
+    "public_intro": "Ils identifient votre identité auprès des autres. Les partager est sans risque ; ils ne révèlent rien de secret.",
+    "post_quantum_address": "Adresse de réception post-quantique (X-Wing, par défaut) :",
+    "classical_address": "Adresse de réception classique (X25519) :",
+    "signing_key": "Clé publique de signature (Ed25519) :",
+    "secret_header": "SECRET : ne jamais partager",
+    "secret_warning": "Quiconque détient cette seed contrôle cette identité. Ne la partagez jamais, ne la collez sur aucun site web, et conservez ce fichier dans un endroit auquel vous seul avez accès. En cas de perte, aucune récupération n’est possible.",
+    "seed": "Seed d’identité :"
+  }
+}

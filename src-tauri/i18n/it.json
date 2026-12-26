@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "settings_ellipsis": "Impostazioni…",
+    "check_for_updates": "Cerca aggiornamenti…",
+    "lock_now": "Chiudi la cassaforte",
+    "file": "File",
+    "compose": "Componi",
+    "save_file": "Salva file…",
+    "close_file": "Chiudi il file",
+    "edit": "Modifica",
+    "find": "Cerca…",
+    "view": "Vista",
+    "inbox": "Posta in arrivo",
+    "sent": "Inviati",
+    "explorer": "Esploratore",
+    "identities": "Identità",
+    "settings": "Impostazioni",
+    "drafts": "Bozze",
+    "contacts": "Contatti",
+    "verify": "Verifica",
+    "palette": "Tavolozza dei comandi…",
+    "toggle_theme": "Cambia tema",
+    "reload": "Ricarica",
+    "window": "Finestra",
+    "help": "Aiuto",
+    "standard": "Standard Label 309",
+    "github": "GitHub",
+    "undo": "Annulla",
+    "redo": "Ripristina",
+    "cut": "Taglia",
+    "copy": "Copia",
+    "paste": "Incolla",
+    "select_all": "Seleziona tutto",
+    "about": "Informazioni su {app}",
+    "services": "Servizi",
+    "hide": "Nascondi {app}",
+    "hide_others": "Nascondi altre",
+    "show_all": "Mostra tutte",
+    "quit": "Esci da {app}",
+    "minimize": "Riduci a icona",
+    "maximize": "Ingrandisci",
+    "zoom": "Ridimensiona",
+    "close_window": "Chiudi finestra"
+  },
+  "confirm": {
+    "remove_provider": {
+      "title": "Rimuovi gateway",
+      "message": "Rimuovere questa connessione al gateway e la chiave salvata da questo dispositivo?"
+    },
+    "remove_unanswered_provider": {
+      "title": "Rimuovi gateway",
+      "message": "Questo gateway non ha ancora detto che fine ha fatto un record che gli è stato inviato. Senza il gateway l’app non può scoprire se il record è stato pubblicato. Rimuovere comunque la connessione e la chiave salvata?"
+    },
+    "save_gateway_key": {
+      "title": "Salva la chiave del gateway",
+      "message": "Salvare la chiave API di questo gateway nel portachiavi di sistema?"
+    },
+    "remove_gateway_key": {
+      "title": "Rimuovi la chiave del gateway",
+      "message": "Rimuovere la chiave API di questo gateway dal portachiavi di sistema?"
+    },
+    "create_identity": {
+      "title": "Crea identità",
+      "message": "Creare una nuova identità in questa cassaforte?"
+    },
+    "import_identity": {
+      "title": "Importa identità",
+      "message": "Importare un’identità da un seed in questa cassaforte?"
+    },
+    "archive_identity": {
+      "title": "Archivia identità",
+      "message": "Archiviare questa identità?"
+    },
+    "restore_identity": {
+      "title": "Ripristina identità",
+      "message": "Ripristinare questa identità dall’archivio?"
+    },
+    "rename_identity": {
+      "title": "Rinomina identità",
+      "message": "Rinominare questa identità?"
+    },
+    "export_seed": {
+      "title": "Esporta backup del seed",
+      "message": "Salvare il seed segreto di questa identità in un file? Chiunque abbia il file può usare l’identità."
+    },
+    "reveal_seed": {
+      "title": "Mostra il seed",
+      "message": "Mostrare sullo schermo il seed segreto di questa identità? Chiunque lo veda può usare l’identità."
+    },
+    "change_vault_protection": {
+      "title": "Cambia protezione della cassaforte",
+      "message": "Cambiare il modo in cui questa cassaforte è protetta? Ogni identità verrà ricifrata."
+    },
+    "accept_older_vault": {
+      "title": "Apri la cassaforte precedente",
+      "message": "Questa cassaforte è più vecchia dell’ultima usata su questo dispositivo. Mancheranno le identità aggiunte da allora. Aprirla comunque?"
+    },
+    "accept_unknown_vault": {
+      "title": "Apri la cassaforte senza verifica",
+      "message": "In questo momento il portachiavi del sistema non si può leggere, quindi l’app non può sapere se questa è l’ultima versione della cassaforte. In una copia più vecchia mancheranno le identità aggiunte in seguito. Aprirla comunque?"
+    },
+    "set_vault_aside": {
+      "title": "Inizia una nuova cassaforte",
+      "message": "Mettere da parte la cassaforte attuale e iniziare con una vuota? Il vecchio file resta nella cartella dati dell’app. Le tue identità si recuperano solo dai backup dei loro seed o da un backup dell’app che le contiene."
+    },
+    "save_file": {
+      "title": "Salva file",
+      "message": "Salvare su disco questo file decifrato?"
+    },
+    "save_unsafe_file": {
+      "title": "Salva file",
+      "message": "Questo tipo di file potrebbe non essere sicuro (un eseguibile o un formato non riconosciuto). Salvarlo comunque su disco?"
+    },
+    "save_public_file": {
+      "title": "Salva file",
+      "message": "Salvare su disco questo file?"
+    },
+    "save_archive": {
+      "title": "Salva un backup con segreti",
+      "message": "Salvare le tue identità o le chiavi API dei gateway in un file cifrato con la passphrase che hai scelto? Chiunque abbia il file e la passphrase potrà usarle."
+    },
+    "import_archive": {
+      "title": "Ripristina da un backup",
+      "message": "Aggiungere le identità o le chiavi API di questo backup alla tua cassaforte e al portachiavi di sistema?"
+    }
+  },
+  "file_filter": {
+    "seed_backup": "Backup del seed",
+    "decrypted_file": "File decifrato",
+    "inclusion_certificate": "Certificato di inclusione",
+    "label309_record": "Record Label 309",
+    "public_file": "File",
+    "merkle_manifest": "Elenco di hash",
+    "archive": "Backup di CardanoWall"
+  },
+  "notification": {
+    "record": "Hai un nuovo record",
+    "records": "Hai nuovi record",
+    "record_for": "Nuovo record per {label}",
+    "records_for": "Nuovi record per {label}",
+    "not_published": "Non è stato possibile pubblicare un record",
+    "publication_stopped": "Una pubblicazione si è fermata e ti aspetta"
+  },
+  "seed_file": {
+    "title": "Backup del seed dell’identità CardanoWall",
+    "intro": "Questo file è il backup di un’identità CardanoWall. Con il seed in fondo si recuperano questa identità e il contenuto sigillato della sua posta in arrivo. Mantieni questo file privato.",
+    "label": "Etichetta",
+    "fingerprint": "Impronta",
+    "created": "Creata",
+    "public_header": "PUBBLICO: si può condividere",
+    "public_intro": "Questi identificano la tua identità agli altri. Condividerli è sicuro; non rivelano nulla di segreto.",
+    "post_quantum_address": "Indirizzo di ricezione post-quantistico (X-Wing, predefinito):",
+    "classical_address": "Indirizzo di ricezione classico (X25519):",
+    "signing_key": "Chiave pubblica di firma (Ed25519):",
+    "secret_header": "SEGRETO: non condividere mai",
+    "secret_warning": "Chiunque abbia questo seed controlla questa identità. Non condividerlo mai, non incollarlo in nessun sito web e conserva questo file in un luogo a cui solo tu puoi accedere. Se va perso, non c’è modo di recuperarlo.",
+    "seed": "Seed dell’identità:"
+  }
+}

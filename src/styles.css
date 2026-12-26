@@ -1,0 +1,397 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts. The renderer CSP is `font-src 'self'` — fonts are never
+   fetched from a remote origin (no Google Fonts). Importing the @fontsource
+   packages makes Vite bundle the woff2 files as local hashed assets that load
+   from the app origin, so the UI matches the web product's typography while
+   staying CSP-compliant offline. */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+:root {
+  /* What the webview draws itself (scroll bars, native controls) and what it frames
+     follows the theme of the app, not the one of the system. */
+  color-scheme: light;
+
+  /* Colour tokens — light theme */
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  /* The surface beside the content: the sidebar and the bars along the edges. The blue
+     grey of the paper on cardanowall.com. */
+  --chrome: 205 30% 95%;
+  /* A group inside the content. */
+  --card: 205 33% 98%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 215 16% 47%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 208 26% 94%;
+  /* 5.1:1 on the darkest surface it is used on, the sidebar. */
+  --muted-foreground: 215 19% 40%;
+  --accent: 208 26% 94%;
+  --accent-foreground: 222 47% 11%;
+  /* destructive: darkened to clear WCAG AA 4.5:1 against destructive-foreground
+     for `text-sm font-medium` button text (5.81:1 vs #ffffff). */
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 142 71% 38%;
+  --success-foreground: 142 71% 8%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 38 92% 12%;
+  /* Solid success/warning pills: a DARK foreground on the vivid colored bg clears
+     WCAG AA 4.5:1 for small text (the vivid pill/button bg is kept unchanged).
+     A coordinated web+desktop token change, kept identical to the CardanoWall
+     web app's tokens. Verified ratios
+     (relative-luminance formula):
+       --success-foreground 142 71% 8% on --success: 5.26:1 light / 6.83:1 dark
+       --warning-foreground light 38 92% 12% on --warning 38 92% 50%: 6.71:1
+       --warning-foreground dark 222 47% 6% on --warning 38 92% 55%: 9.81:1
+     The white foregrounds these replaced failed (success 3.18:1 / 2.24:1,
+     warning 2.14:1). The body-text variants below (--success-text /
+     --warning-text) remain the AA-passing pair for soft/tinted prose. */
+  --border: 210 22% 88%;
+  /* The outline of a field, a checkbox or a radio button, which is all there is to see of an
+     empty one: 3:1 and more on every surface they are on. */
+  --input: 212 14% 55%;
+  --ring: 221 83% 53%;
+
+  /* Accessibility-derived text variants — body-text foregrounds that pass
+     WCAG AA 4.5:1 against the matching state surface. */
+  --success-text: 142 71% 28%;
+  /* Amber is the worst-case AA hue; L29 clears 4.5:1 on every warning surface
+     this token lands on. Hue/saturation match --warning; only lightness drops. */
+  --warning-text: 38 92% 29%;
+  --destructive-text: 0 84% 45%;
+
+  /* Radius */
+  --radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Colour tokens — dark theme */
+  --background: 222 42% 8%;
+  --foreground: 210 20% 96%;
+  --chrome: 222 47% 5%;
+  --card: 222 36% 10.5%;
+  --card-foreground: 210 20% 96%;
+  --popover: 222 36% 12%;
+  --popover-foreground: 210 20% 96%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 47% 6%;
+  --secondary: 215 14% 34%;
+  --secondary-foreground: 210 20% 96%;
+  --muted: 217 33% 15%;
+  --muted-foreground: 215 16% 65%;
+  --accent: 217 33% 17%;
+  --accent-foreground: 210 20% 96%;
+  /* destructive: matches the light value so destructive CTAs read consistently
+     across themes; clears AA 4.5:1 against destructive-foreground (#f3f5f7). */
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 210 20% 96%;
+  --success: 142 65% 45%;
+  --success-foreground: 142 71% 8%;
+  --warning: 38 92% 55%;
+  --warning-foreground: 222 47% 6%;
+  --border: 217 28% 18%;
+  --input: 217 18% 46%;
+  --ring: 217 91% 60%;
+
+  /* Accessibility-derived text variants — dark. The lighter amber stays legible
+     on every dark warning surface; lighter tints clear 9–11:1. */
+  --success-text: 142 65% 60%;
+  --warning-text: 38 92% 65%;
+  --destructive-text: 0 72% 65%;
+}
+
+/* System-theme fallback — applies dark tokens when the OS prefers dark AND the
+   user hasn't explicitly chosen light. `<html class="light">` opts out, so the
+   theme store only ever sets an explicit `.light`/`.dark` class for forced
+   modes and removes both for 'system' (this rule then resolves it). No inline
+   JS needed, which the CSP `script-src 'self'` requires. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+
+    --background: 222 42% 8%;
+    --foreground: 210 20% 96%;
+    --chrome: 222 47% 5%;
+    --card: 222 36% 10.5%;
+    --card-foreground: 210 20% 96%;
+    --popover: 222 36% 12%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 215 14% 34%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 20% 96%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 210 20% 96%;
+    --success: 142 65% 45%;
+    --success-foreground: 142 71% 8%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 47% 6%;
+    --border: 217 28% 18%;
+    --input: 217 18% 46%;
+    --ring: 217 91% 60%;
+    --success-text: 142 65% 60%;
+    --warning-text: 38 92% 65%;
+    --destructive-text: 0 72% 65%;
+  }
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-chrome: hsl(var(--chrome));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-success-text: hsl(var(--success-text));
+  --color-warning-text: hsl(var(--warning-text));
+  --color-destructive-text: hsl(var(--destructive-text));
+
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* The five sizes of the app: notes and identifiers, text, titles of rows and forms,
+     titles of what is open, the greeting. A window is read from closer than a page, so
+     they are a step smaller than on the web. */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.1875rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.875rem;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 0.8125rem;
+  line-height: 1.1875rem;
+  /* The window itself never scrolls, its panes do. */
+  overflow: hidden;
+  cursor: default;
+}
+
+/* What works the app is not text to select. Everything else is: a hash, an address, a
+   message, a name. */
+aside,
+header,
+button,
+label,
+legend,
+[role='button'],
+[role='option'],
+[role='menuitem'],
+[role='menuitemradio'],
+[role='tab'],
+[role='radio'] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+::selection {
+  background-color: hsl(var(--primary) / 0.22);
+}
+
+/* A browser never makes a group of fields narrower than its longest line, so one hash
+   would push the form under the column beside it. */
+@layer base {
+  fieldset {
+    min-width: 0;
+  }
+
+  /* Korean has spaces between its words, so its lines break there and not inside a word. */
+  html:lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Native checkbox / radio cross-browser baseline. accent-color only colours the
+   CHECKED state — the UNCHECKED state on WebKit defaults to a dark fill that
+   reads as "selected" in light theme. appearance:none gives a clean slate; the
+   rest paints both states from theme tokens. Specificity (0,1,1) keeps Tailwind
+   utility classes (h-5, w-5, …) winning for per-instance sizing. */
+input[type='checkbox'],
+input[type='radio'] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex-shrink: 0;
+  border: 1px solid hsl(var(--input));
+  background-color: hsl(var(--background));
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+
+input[type='checkbox'] {
+  border-radius: calc(var(--radius) - 4px);
+}
+
+input[type='radio'] {
+  border-radius: 9999px;
+}
+
+input[type='checkbox']:hover:not(:disabled),
+input[type='radio']:hover:not(:disabled) {
+  border-color: hsl(var(--primary));
+}
+
+input[type='checkbox']:focus-visible,
+input[type='radio']:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+input[type='checkbox']:checked,
+input[type='radio']:checked {
+  background-color: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+}
+
+/* White checkmark, inline SVG. The stroke is hard-coded to white because
+   --primary-foreground is the contrast pair for --primary across both themes. */
+input[type='checkbox']:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3.5 8.5 6.5 11.5 12.5 5'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+input[type='radio']:checked {
+  background-image: radial-gradient(circle, hsl(var(--primary-foreground)) 28%, transparent 32%);
+}
+
+input[type='checkbox']:disabled,
+input[type='radio']:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role='button']:focus-visible,
+[tabindex]:focus-visible {
+  /* Full-opacity focus ring (coordinated web+desktop):
+     the former hsl(var(--ring) / 0.5) ~50% alpha sat under the 3:1 non-text
+     threshold. At full opacity the ring clears WCAG AA 3:1 non-text against every
+     adjacent surface in both themes — light: 5.20:1 vs background/card, 4.73:1 vs
+     muted/accent, 4.20:1 vs border; dark: 5.37:1 vs background, 5.21:1 vs card,
+     4.46:1 vs muted, 4.09:1 vs accent/border. Matches the full-opacity
+     checkbox/radio ring above. */
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: hsl(var(--primary) / 0.6);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12);
+}
+
+/* One-shot 250ms pulse re-armed whenever a status pill's state changes. A
+   single quiet flash on transition — never an infinite animation — and only
+   when the user has not asked to reduce motion. Reduced-motion users still get
+   the aria-live announcement, just no flash. */
+@keyframes pulse-once {
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: hsl(var(--primary) / 0.08);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.cw-skeleton {
+  animation: appear 200ms ease-out 250ms backwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-safe\:animate-rise-in {
+    animation: rise-in 160ms ease-out 1;
+  }
+  .motion-safe\:animate-pulse-once {
+    animation: pulse-once 250ms ease-out 1;
+  }
+}
+
+/* A part of the window that scrolls. It holds what stands out of the flow in it, such as the
+   hidden input of a control: otherwise that belongs to the window, which scrolls to it as a
+   whole when it gets the focus. */
+@utility scroll-area {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

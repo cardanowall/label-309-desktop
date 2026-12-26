@@ -1,0 +1,231 @@
+[package]
+name = "cardanowall-desktop"
+version = "1.0.0-beta.1"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["CardanoWall <hello@cardanowall.com>"]
+description = "CardanoWall Desktop: a vendor-neutral Label 309 Proof-of-Existence client (Tauri)."
+repository = "https://github.com/cardanowall/label-309-desktop"
+homepage = "https://github.com/cardanowall/label-309-desktop"
+readme = "../README.md"
+
+# The empty table makes the crate its own workspace root, so that cargo never walks upward
+# looking for one.
+[workspace]
+
+# What users get: longer to build, smaller to download.
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true
+
+# The macros run in the compiler, which does not find what was stripped of its names.
+[profile.release.build-override]
+strip = false
+
+# The Rust core is compiled twice: once as a static library the desktop
+# integration points (and the binary) link against, and once as the binary
+# entry point. Keeping the engine in a library crate lets tests and the
+# bindings export driver reach it without going through `main`.
+[lib]
+name = "cardanowall_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+# For the test that drives the whole app (`tests/journey.rs`): the app then takes orders on
+# its standard input, answers the dialogs of the system as it is told to, and reaches the
+# public servers at an address it is given. It does not build without debug assertions, so
+# no release has any of it. The pages come from `dist`, as in a bundle.
+[features]
+e2e = ["tauri/custom-protocol"]
+
+[[test]]
+name = "journey"
+path = "tests/journey/main.rs"
+required-features = ["e2e"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+# SECURITY: never add the `devtools` feature to a RELEASE build. It is the ONLY
+# switch that compiles the web inspector / "Inspect Element" context entry into
+# the binary; without it DevTools is absent from release entirely. A `debug`
+# build enables it implicitly (via `debug_assertions`), which is intended — the
+# release bundle must ship with no inspector. Do not move it into `features` here.
+tauri = { version = "2.13.1", features = [] }
+# Native confirmation dialogs for sensitive operations: a real OS prompt the
+# renderer cannot fake, which is what makes the sensitive-op gate unforgeable.
+tauri-plugin-dialog = "2.9.0"
+# Open external URLs (the Help menu's Standard / GitHub items) in the user's
+# default browser. Invoked core-side from the menu event handler — never handed
+# to the webview — so the trusted UI is never navigated to a remote origin and
+# the renderer needs no opener permission.
+tauri-plugin-opener = "2.7.3"
+# Persist the main window's size + position across launches. It saves and
+# restores geometry entirely through Rust-side window hooks (no renderer command
+# call), so the webview needs no window-state capability permission.
+tauri-plugin-window-state = "2.5.1"
+# New-mail OS notifications, posted core-side from the inbox engine via the Rust
+# NotificationExt on the AppHandle. Core-side posting does not route through the
+# per-webview capability system, so the webview is granted no notification
+# permission and the JS notification API is never used.
+tauri-plugin-notification = "2.8.1"
+# Raise the running window when the app is launched again, instead of opening a
+# second copy that could only report that the data folder is in use.
+tauri-plugin-single-instance = "2.5.5"
+# Fetches, checks and installs a new version of the app (see `updates`), only core-side: the
+# webview is given no permission to. Without its default features, for the one that brings
+# TLS would also choose the cryptography of every other connection of the process; it uses
+# `reqwest` as this crate configures it. `zip` reads the archives of macOS and Linux.
+tauri-plugin-updater = { version = "2.14.1", default-features = false, features = ["zip"] }
+# Reads a signature as the updater does, which has the same dependency.
+minisign-verify = "0.3.2"
+# Which of two versions is the newer one. The updater compares with the same crate.
+semver = "1.0.28"
+# Compile-time-safe command/event contracts: the TypeScript bindings the
+# webview consumes are generated from these Rust definitions, so the renderer
+# and the core can never drift. `=` pins keep the generated output stable
+# across the rc line.
+tauri-specta = { version = "=2.0.0-rc.30", features = ["derive", "typescript"] }
+specta = "=2.0.0-rc.29"
+specta-typescript = "=0.0.16"
+
+# The Label 309 SDK (crate `cardanowall`), pinned to the version this app was
+# built and tested with. All record-prep,
+# verification, sealed-PoE, merkle, and gateway-client logic lives there; the
+# desktop core is a persistence + sync + IPC shell over it, exactly as the CLI
+# is an argument-parsing shell over it.
+cardanowall = "=0.13.0"
+
+# The blocking HTTP client for the two raw probe GETs (`/health`, `/openapi.json`
+# — the SDK has no method for them) and the long-lived balance SSE reader. Pinned
+# to the exact version and feature set the SDK already resolves (transitively, via
+# its default-on `client` feature) so promoting it to a direct dependency adds no
+# new crate to the lockfile — it unifies with the existing resolution. The two
+# raw paths apply the same hardened egress posture the SDK transport does
+# (any http(s) host accepted, redirects disabled, bounded body); see
+# `provider::egress`.
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "blocking"] }
+
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+url = "2.5.9"
+# Reads the moment a quote ends. Several of the crates above resolve the same version.
+time = { version = "0.3.55", default-features = false, features = ["parsing", "std"] }
+# Cuts a web page into its tokens, so that it can be shown without anything that would load
+# something. Tauri resolves the same version for its own build.
+html5ever = "0.40.1"
+# Detect the operating system's preferred locale so the `System` locale
+# preference can resolve to a concrete catalog. `sys_locale::get_locale()`
+# returns the OS locale as a BCP-47 string (or `None` when unavailable); the
+# renderer cannot query the OS locale itself, so this resolution happens core-side.
+sys-locale = "0.3.2"
+# The SDK is synchronous/blocking; the blocking worker pool offloads it off the
+# UI thread with bounded concurrency (Semaphore) and cancellation
+# (CancellationToken). Only the features the pool uses are enabled.
+tokio = { version = "1.55.0", features = ["rt", "sync", "time", "macros", "rt-multi-thread"] }
+tokio-util = "0.7.20"
+# Secrets held in core memory are wiped on drop; promoting zeroize to a direct
+# dependency now establishes the convention every later secret-bearing type
+# follows.
+zeroize = { version = "1.9.2", features = ["zeroize_derive"] }
+
+# The vault KEK-from-passphrase derivation. Pinned to the exact versions the
+# Label 309 SDK resolves so the derived KEK and the HMAC key-commitment are
+# byte-identical to the SDK's passphrase path (the on-disk vault must open under
+# the same primitives the SDK would compute). `hkdf`, `hex`, and the canonical
+# CBOR codec come through the `cardanowall` crate, not a second copy.
+# `zeroize` is off by default in all three; with it they wipe their key-derived state.
+argon2 = { version = "0.6.0", features = ["zeroize"] }
+hmac = { version = "0.13.0", features = ["zeroize"] }
+sha2 = { version = "0.11.3", features = ["zeroize"] }
+subtle = "2.6.1"
+
+# CSPRNG for the random data key, salts, and nonces, and UUIDv4 identity ids.
+rand = "0.10.5"
+uuid = { version = "1.29.3", features = ["v4"] }
+
+# Files that replace another as a whole, and nameless files for decrypted content
+# that must not outlive the process.
+tempfile = "3.27.0"
+
+# How much of a disk is free, so that a large file does not take the last of it.
+fs4 = { version = "1.1.1", default-features = false }
+# The size of a picture from its first bytes, before the window decodes it.
+imagesize = { version = "0.15.0", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "heif"] }
+
+# O_NOFOLLOW for the gated atomic save's temp open, so a decrypted write never
+# follows a pre-planted symlink at the temp path.
+libc = "0.2.192"
+
+# Local persistence: SQLite compiled in (`bundled`) so packaged builds carry no
+# system-library dependency and reproduce identically across platforms. The
+# bundled amalgamation enables FTS5, so the record search index's
+# `CREATE VIRTUAL TABLE … USING fts5` works at the SQL level without a separate
+# cargo feature (rusqlite's `fts5` feature only gated the Rust-side custom
+# tokenizer API, which this client does not use). The DB mirrors public chain
+# data only (no secret material), so it is deliberately not encrypted.
+# `r2d2_sqlite` 0.38 tracks `rusqlite` 0.43; pinning the same line lets Cargo
+# unify the `bundled` feature across both crates. `rusqlite` 0.44 has no
+# matching `r2d2_sqlite` release yet, and only one `libsqlite3-sys` can link.
+# `hooks` gives the progress handler that bounds the damage check at startup, and
+# `serialize` turns a database into the bytes that an archive holds, and back.
+rusqlite = { version = "0.43", features = ["bundled", "hooks", "serialize"] }
+r2d2 = "0.8"
+r2d2_sqlite = "0.38"
+
+# Decode the gateway's `metadata_cbor_base64` record field. The SDK emits this
+# base64 itself but does not re-export a decoder, so the standard codec is added
+# directly here.
+base64 = "0.23.1"
+
+# Surface the anyhow context the DB-open path returns from the Tauri bootstrap.
+anyhow = "1.0.105"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The keychain of macOS (`vault::keychain::macos`). It is used directly: the store that
+# `keyring-core` has for it reads an item in order to write it, which asks the user once more.
+# The TLS of the app checks certificates with the same version.
+security-framework = "3.7.0"
+# The clipboard, which a seed is copied to marked as a secret and for this device only
+# (`clipboard`). Tauri resolves the same versions.
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSPasteboard"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+# The same elsewhere. Without its default features, which are about pictures.
+arboard = { version = "3.7.0", default-features = false, features = ["wayland-data-control"] }
+# The credential stores of the other systems (`vault::keychain::separate_items`).
+# `keyring-core` has the `Entry` and the errors that they share.
+#
+# The stores are linked directly, one per system, instead of through the `keyring` facade
+# crate. That is what the facade's own documentation tells an application to do: it exists to
+# give a CLI every store at once, so it links an embedded SQL engine, its sync layer, and an
+# argument parser that a desktop app has no use for.
+keyring-core = "1.1.0"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-native-keyring-store = "1.1.0"
+
+# Linux and the other Secret-Service platforms. Choosing the Secret Service
+# store explicitly is the point: the kernel keyutils store that also exists on
+# Linux keeps secrets only for the session keyring, which would silently drop
+# the vault KEK on logout. `crypto-rust` keeps the session encryption on pure
+# Rust instead of linking a system crypto library.
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "ios", target_os = "android"))))'.dependencies]
+zbus-secret-service-keyring-store = { version = "1", features = ["crypto-rust"] }
+
+[dev-dependencies]
+# Signs what the tests of the updates serve, as the release process signs a package.
+minisign = "0.11.0"
+# The lifecycle-reconcile tests drive the engine's spawn (which needs a Tauri
+# runtime and a managed AppState) through Tauri's mock runtime. `test` is a
+# dev-only feature; production builds never link it.
+tauri = { version = "2.13.1", features = ["test"] }
+
+# Argon2id at the registry floors (m = 65536 KiB, t = 3) is memory-hard by
+# design; an unoptimized build makes every vault create/unlock in the test suite
+# multi-second. Optimizing just the KDF crate keeps debug builds debuggable
+# while the floor-parameter derivations stay fast.
+[profile.dev.package.argon2]
+opt-level = 3

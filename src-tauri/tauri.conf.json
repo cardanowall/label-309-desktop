@@ -1,0 +1,103 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CardanoWall Desktop",
+  "identifier": "org.label309.desktop",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "pnpm dev:frontend",
+    "beforeBuildCommand": "pnpm build:frontend"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "CardanoWall Desktop",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": { "x": 18, "y": 28 },
+        "create": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: data: blob: stream: http://stream.localhost; media-src 'self' asset: blob: stream: http://stream.localhost; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost stream: http://stream.localhost; worker-src 'self'; frame-src stream: http://stream.localhost; object-src 'none'; base-uri 'self'; form-action 'none'",
+      "freezePrototype": true
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "requireSignedVersion": true,
+      "windows": { "installMode": "passive" },
+      "channels": {
+        "stable": {
+          "endpoint": "https://cardanowall.github.io/label-309-desktop/stable-1.json",
+          "pubkey": ""
+        },
+        "beta": {
+          "endpoint": "https://cardanowall.github.io/label-309-desktop/beta-1.json",
+          "pubkey": ""
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "nsis", "appimage", "deb", "rpm"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "CardanoWall",
+    "copyright": "CardanoWall contributors, Apache-2.0",
+    "category": "Productivity",
+    "shortDescription": "A mail client for proofs of existence",
+    "longDescription": "Publish proofs on the Cardano blockchain that a file existed at a given time, seal files to their recipients, and read what was sealed to you. Every proof is checked on this computer, and the keys never leave it. Works with any gateway of the open Label 309 standard.",
+    "macOS": {
+      "minimumSystemVersion": "14.4",
+      "signingIdentity": "-"
+    },
+    "windows": {
+      "allowDowngrades": false,
+      "minimumWebview2Version": "119.0.2151.44",
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "languages": [
+          "English",
+          "German",
+          "SpanishInternational",
+          "French",
+          "Italian",
+          "Japanese",
+          "Korean",
+          "PortugueseBR",
+          "Russian",
+          "SimpChinese"
+        ]
+      }
+    },
+    "linux": {
+      "appimage": { "bundleMediaFramework": true },
+      "deb": {
+        "section": "utils",
+        "depends": ["libwebkit2gtk-4.1-0 (>= 2.44)"],
+        "recommends": [
+          "gnome-keyring | kwalletmanager",
+          "gstreamer1.0-plugins-good",
+          "gstreamer1.0-libav"
+        ]
+      },
+      "rpm": {
+        "recommends": ["gnome-keyring", "gstreamer1-plugins-good", "gstreamer1-plugin-libav"]
+      }
+    }
+  }
+}

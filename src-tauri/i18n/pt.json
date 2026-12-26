@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "settings_ellipsis": "Configurações…",
+    "check_for_updates": "Buscar atualizações…",
+    "lock_now": "Fechar o cofre",
+    "file": "Arquivo",
+    "compose": "Compor",
+    "save_file": "Salvar arquivo…",
+    "close_file": "Fechar arquivo",
+    "edit": "Editar",
+    "find": "Buscar…",
+    "view": "Visualizar",
+    "inbox": "Caixa de entrada",
+    "sent": "Enviados",
+    "explorer": "Explorador",
+    "identities": "Identidades",
+    "settings": "Configurações",
+    "drafts": "Rascunhos",
+    "contacts": "Contatos",
+    "verify": "Verificar",
+    "palette": "Paleta de comandos…",
+    "toggle_theme": "Alternar tema",
+    "reload": "Recarregar",
+    "window": "Janela",
+    "help": "Ajuda",
+    "standard": "Padrão Label 309",
+    "github": "GitHub",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "cut": "Recortar",
+    "copy": "Copiar",
+    "paste": "Colar",
+    "select_all": "Selecionar tudo",
+    "about": "Sobre o {app}",
+    "services": "Serviços",
+    "hide": "Ocultar {app}",
+    "hide_others": "Ocultar outros",
+    "show_all": "Mostrar tudo",
+    "quit": "Encerrar {app}",
+    "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "zoom": "Zoom",
+    "close_window": "Fechar janela"
+  },
+  "confirm": {
+    "remove_provider": {
+      "title": "Remover gateway",
+      "message": "Remover esta conexão de gateway e a chave salva dela deste dispositivo?"
+    },
+    "remove_unanswered_provider": {
+      "title": "Remover gateway",
+      "message": "Este gateway ainda não informou o que aconteceu com um registro enviado a ele. Sem o gateway, o app não tem como saber se o registro foi publicado. Remover mesmo assim a conexão e a chave salva?"
+    },
+    "save_gateway_key": {
+      "title": "Salvar chave do gateway",
+      "message": "Salvar a chave de API deste gateway no chaveiro do sistema?"
+    },
+    "remove_gateway_key": {
+      "title": "Remover chave do gateway",
+      "message": "Remover a chave de API deste gateway do chaveiro do sistema?"
+    },
+    "create_identity": {
+      "title": "Criar identidade",
+      "message": "Criar uma nova identidade neste cofre?"
+    },
+    "import_identity": {
+      "title": "Importar identidade",
+      "message": "Importar uma identidade a partir de um seed para este cofre?"
+    },
+    "archive_identity": {
+      "title": "Arquivar identidade",
+      "message": "Arquivar esta identidade?"
+    },
+    "restore_identity": {
+      "title": "Reativar identidade",
+      "message": "Reativar esta identidade arquivada?"
+    },
+    "rename_identity": {
+      "title": "Renomear identidade",
+      "message": "Renomear esta identidade?"
+    },
+    "export_seed": {
+      "title": "Exportar backup do seed",
+      "message": "Salvar o seed secreto desta identidade em um arquivo? Qualquer pessoa com o arquivo pode usar a identidade."
+    },
+    "reveal_seed": {
+      "title": "Revelar seed",
+      "message": "Mostrar o seed secreto desta identidade na tela? Qualquer pessoa que o veja pode usar a identidade."
+    },
+    "change_vault_protection": {
+      "title": "Alterar proteção do cofre",
+      "message": "Alterar como este cofre é protegido? Todas as identidades serão recriptografadas."
+    },
+    "accept_older_vault": {
+      "title": "Abrir o cofre mais antigo",
+      "message": "Este cofre é mais antigo que o último usado neste dispositivo. As identidades adicionadas desde então não estarão nele. Abrir mesmo assim?"
+    },
+    "accept_unknown_vault": {
+      "title": "Abrir o cofre sem verificação",
+      "message": "Não é possível ler o chaveiro do sistema agora, por isso o app não consegue saber se esta é a versão mais recente do cofre. Se for uma cópia mais antiga, as identidades adicionadas depois não estarão nela. Abrir mesmo assim?"
+    },
+    "set_vault_aside": {
+      "title": "Começar um novo cofre",
+      "message": "Separar o cofre atual e começar com um vazio? O arquivo antigo continua na pasta de dados do app. Suas identidades só voltam a partir dos backups dos seeds ou de um backup do app que as contenha."
+    },
+    "save_file": {
+      "title": "Salvar arquivo",
+      "message": "Salvar este arquivo descriptografado no disco?"
+    },
+    "save_unsafe_file": {
+      "title": "Salvar arquivo",
+      "message": "Este tipo de arquivo pode não ser seguro (um executável ou um formato não reconhecido). Salvar no disco mesmo assim?"
+    },
+    "save_public_file": {
+      "title": "Salvar arquivo",
+      "message": "Salvar este arquivo no disco?"
+    },
+    "save_archive": {
+      "title": "Salvar um backup com segredos",
+      "message": "Salvar suas identidades ou as chaves de API dos gateways em um arquivo criptografado com a senha que você escolheu? Qualquer pessoa com o arquivo e a senha poderá usá-las."
+    },
+    "import_archive": {
+      "title": "Restaurar de um backup",
+      "message": "Adicionar as identidades ou as chaves de API deste backup ao seu cofre e ao chaveiro do sistema?"
+    }
+  },
+  "file_filter": {
+    "seed_backup": "Backup do seed",
+    "decrypted_file": "Arquivo descriptografado",
+    "inclusion_certificate": "Certificado de inclusão",
+    "label309_record": "Registro Label 309",
+    "public_file": "Arquivo",
+    "merkle_manifest": "Lista de hashes",
+    "archive": "Backup do CardanoWall"
+  },
+  "notification": {
+    "record": "Você tem um registro novo",
+    "records": "Você tem registros novos",
+    "record_for": "Registro novo para {label}",
+    "records_for": "Registros novos para {label}",
+    "not_published": "Não foi possível publicar um registro",
+    "publication_stopped": "Uma publicação parou e está esperando por você"
+  },
+  "seed_file": {
+    "title": "Backup do seed de identidade CardanoWall",
+    "intro": "Este arquivo é o backup de uma identidade CardanoWall. Com o seed no final é possível recuperar esta identidade e o conteúdo selado da caixa de entrada dela. Mantenha este arquivo privado.",
+    "label": "Rótulo",
+    "fingerprint": "Impressão digital",
+    "created": "Criada",
+    "public_header": "PÚBLICO: seguro para compartilhar",
+    "public_intro": "Eles identificam sua identidade para os outros. Compartilhá-los é seguro; não revelam nada secreto.",
+    "post_quantum_address": "Endereço de recebimento pós-quântico (X-Wing, padrão):",
+    "classical_address": "Endereço de recebimento clássico (X25519):",
+    "signing_key": "Chave pública de assinatura (Ed25519):",
+    "secret_header": "SECRETO: nunca compartilhe",
+    "secret_warning": "Qualquer pessoa que tenha este seed controla esta identidade. Nunca o compartilhe, nunca o cole em um site e guarde este arquivo em um lugar que só você possa acessar. Se for perdido, não há recuperação.",
+    "seed": "Seed de identidade:"
+  }
+}

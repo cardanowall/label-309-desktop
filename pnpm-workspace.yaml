@@ -1,0 +1,3 @@
+# The scripts of a dependency are not run when it is installed.
+allowBuilds:
+  esbuild: false
