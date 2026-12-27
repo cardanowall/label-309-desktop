@@ -329,6 +329,28 @@ describe('GenerateIdentityDialog', () => {
     });
   });
 
+  it('lets a save end before the core forgets the candidate, when the dialog closes meanwhile', async () => {
+    const onChanged = vi.fn();
+    let isSaved = (): void => {};
+    mockCommands({
+      preview_candidate_identity: () => ({ candidate_token: 'tok-1', projection: PROJECTION }),
+      reveal_candidate_seed: () => ({ seed: SEED_BECH32 }),
+      commit_candidate_identity: () => new Promise<void>((resolve) => (isSaved = resolve)),
+    });
+    const { unmount } = render(renderDialog(onChanged));
+    fireEvent.click(await screen.findByTestId('generate-continue'));
+    await screen.findByTestId('generate-save');
+    fireEvent.click(screen.getByTestId('generate-saved-confirm'));
+    fireEvent.click(screen.getByTestId('generate-save-submit'));
+
+    unmount();
+    await act(async () => {});
+    expect(discarded()).toEqual([]);
+    await act(async () => isSaved());
+    expect(discarded()).toEqual(['tok-1']);
+    expect(onChanged).toHaveBeenCalledOnce();
+  });
+
   it('reports a failed save and keeps the seed on screen for another attempt', async () => {
     // The user has just been told to back the seed up; a save that failed without
     // a word would look like an identity that exists.

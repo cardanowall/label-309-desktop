@@ -8,7 +8,7 @@
 // of a user in it. The newer one is packed, named and signed as a release does it. The app is
 // driven through its `e2e` feature (`src-tauri/src/remote.rs`) and has a name and an identifier
 // of its own, so an app that is installed here is not touched. On Windows the installer writes
-// its entry for that name, and it is uninstalled again.
+// its entry for that name, and it is uninstalled again, with what is set for the user meanwhile.
 
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import {
@@ -58,6 +58,18 @@ const run = (args: readonly string[], env: NodeJS.ProcessEnv = {}): void =>
     stdio: 'inherit',
   });
 
+// What the environment of the app names, so that nothing of it lands in the user's folders.
+const APART = {
+  CW_E2E_FOLDER: join(WORK, 'data'),
+  CW_E2E_PUBLIC_SERVERS: 'http://127.0.0.1:9',
+  HOME,
+  CFFIXED_USER_HOME: HOME,
+  XDG_CACHE_HOME: join(HOME, '.cache'),
+  XDG_CONFIG_HOME: join(HOME, '.config'),
+  XDG_DATA_HOME: join(HOME, '.local/share'),
+  XDG_STATE_HOME: join(HOME, '.local/state'),
+};
+
 // How each system has the app: what is built, where it is installed, and what is started.
 interface System {
   readonly bundle: string;
@@ -71,6 +83,10 @@ interface System {
 }
 
 const INSTALLED = join(WORK, 'installed');
+// What only the app of this run looks at, and stops without.
+const FOR_THE_USER = ['CW_E2E_FOLDER', 'CW_E2E_PUBLIC_SERVERS'] as const;
+const reg = (does: 'add' | 'delete', ...what: readonly string[]): void =>
+  void execFileSync('reg', [does, 'HKCU\\Environment', ...what, '/f']);
 const LINUX = process.arch === 'arm64' ? 'aarch64' : 'x86_64';
 const SYSTEMS: Partial<Record<NodeJS.Platform, System>> = {
   darwin: {
@@ -111,29 +127,22 @@ const SYSTEMS: Partial<Record<NodeJS.Platform, System>> = {
         windowsVerbatimArguments: true,
       });
       if (status !== 0) throw error ?? new Error(`the installer ended with ${status}`);
+      // An installer with the rights of an administrator, as on a computer of GitHub, starts
+      // the app without them, and with the environment of the user instead of its own.
+      for (const name of FOR_THE_USER) reg('add', '/v', name, '/d', APART[name]);
       return join(INSTALLED, 'cardanowall-desktop.exe');
     },
     uninstall() {
       const uninstaller = join(INSTALLED, 'uninstall.exe');
-      if (existsSync(uninstaller)) execFileSync(uninstaller, ['/S'], { timeout: PATIENCE });
+      if (!existsSync(uninstaller)) return;
+      execFileSync(uninstaller, ['/S'], { timeout: PATIENCE });
+      for (const name of FOR_THE_USER) reg('delete', '/v', name);
     },
   },
 };
 const found = SYSTEMS[process.platform];
 if (found === undefined) throw new Error(`there is no app for ${process.platform}`);
 const system: System = found;
-
-// What the environment of the app names, so that nothing of it lands in the user's folders.
-const APART = {
-  CW_E2E_FOLDER: join(WORK, 'data'),
-  CW_E2E_PUBLIC_SERVERS: 'http://127.0.0.1:9',
-  HOME,
-  CFFIXED_USER_HOME: HOME,
-  XDG_CACHE_HOME: join(HOME, '.cache'),
-  XDG_CONFIG_HOME: join(HOME, '.config'),
-  XDG_DATA_HOME: join(HOME, '.local/share'),
-  XDG_STATE_HOME: join(HOME, '.local/state'),
-};
 
 function build(version: string, port: number, pubkey: string): string {
   const source = (name: string): object => ({
@@ -290,13 +299,16 @@ try {
   await app.click('update-install');
   const left = await Promise.race([app.ended.then(() => true), sleep(PATIENCE)]);
   if (left !== true) throw new Error('the older version did not end');
-  // The new one ends by itself, unless it has taken over the input of the old one.
   const starts = await until('the app has started again', () => {
     const all = readFileSync(join(APART.CW_E2E_FOLDER, 'starts'), 'utf8').trim().split('\n');
-    return all.length > 1 ? all : null;
+    return all.length > 1 ? all.map((start) => start.split(' ')) : null;
   });
+  // The new one ends by itself where it has no input, or that of the old one. On Windows it has
+  // a console of its own, in which nobody types anything.
   await app.end();
-  if (starts.join() !== `${OLD},${NEW}`) throw new Error(`these have started: ${starts.join()}`);
+  if (process.platform === 'win32') process.kill(Number(starts.at(-1)![1]));
+  const versions = starts.map(([version]) => version).join();
+  if (versions !== `${OLD},${NEW}`) throw new Error(`these have started: ${versions}`);
   console.log(`Version ${NEW} has started by itself.`);
 
   app = new App(program);

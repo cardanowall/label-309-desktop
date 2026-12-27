@@ -424,7 +424,7 @@ mod tests {
         std::fs::create_dir_all(data.join(QUARANTINE_DIR)).unwrap();
         let file = data.join("user.db");
         if file.exists() {
-            crate::fixtures::wait_until_closed(&data);
+            crate::fixtures::wait_until_closed(&file);
         }
         std::fs::write(&file, b"not a database").unwrap();
         file

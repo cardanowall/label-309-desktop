@@ -7,12 +7,16 @@
 use std::fs::File;
 use std::io::{self, Write};
 use std::path::Path;
+use std::time::{Duration, Instant};
 
-use tempfile::{NamedTempFile, PersistError, TempPath};
+use tempfile::{NamedTempFile, PathPersistError, PersistError, TempPath};
 
 /// The ending of a file that is still being written. [`remove_unfinished`]
 /// recognises leftovers of an interrupted write by it.
 const UNFINISHED_SUFFIX: &str = ".unfinished";
+
+/// How long a file that somebody else has open is waited for.
+const HELD_AT_MOST: Duration = Duration::from_secs(2);
 
 /// Replace the file at `path` with `bytes`, creating it if it does not exist. Says
 /// whether the new content is sure to be there after a power cut: before that, the old
@@ -52,7 +56,7 @@ pub fn put_open_to_all(path: &Path, bytes: &[u8], replaces: bool) -> io::Result<
         &mut builder,
         |unfinished| fill(unfinished, bytes),
         |whole| match replaces {
-            true => whole.persist(path),
+            true => name_over(whole, path),
             false => name_anew(whole, path),
         },
     )
@@ -73,14 +77,28 @@ pub fn create(path: &Path, bytes: &[u8]) -> io::Result<bool> {
     )
 }
 
+/// Give a finished file the name `path`, in the place of a file that is there.
+fn name_over(whole: NamedTempFile, path: &Path) -> Result<File, PersistError> {
+    while_held(whole, |whole| {
+        let named = whole.persist(path);
+        named.map_err(|PersistError { error, file }| (error, file))
+    })
+    .map_err(|(error, file)| PersistError { error, file })
+}
+
 /// Give a finished file the name `path`, which is free.
 fn name_anew(whole: NamedTempFile, path: &Path) -> Result<File, PersistError> {
-    let err = match whole.persist_noclobber(path) {
+    let named = while_held(whole, |whole| {
+        let named = whole.persist_noclobber(path);
+        named.map_err(|PersistError { error, file }| (error, file))
+    })
+    .map_err(|(error, file)| PersistError { error, file });
+    let err = match named {
         Err(err) if has_no_such_step(&err.error, path) => err,
         named => return named,
     };
     match TakenName::take(path) {
-        Ok(taken) => taken.give_to(|| err.file.persist(path)),
+        Ok(taken) => taken.give_to(|| name_over(err.file, path)),
         Err(error) => Err(PersistError {
             error,
             file: err.file,
@@ -95,15 +113,52 @@ fn name_anew(whole: NamedTempFile, path: &Path) -> Result<File, PersistError> {
 /// [`io::ErrorKind::AlreadyExists`] if there is a file by now, or another I/O error. Both
 /// files are then as they were.
 pub fn rename_anew(from: &Path, to: &Path) -> io::Result<()> {
-    let Err(err) = TempPath::try_from_path(from)?.persist_noclobber(to) else {
+    let named = while_held(TempPath::try_from_path(from)?, |whole| {
+        let named = whole.persist_noclobber(to);
+        named.map_err(|PathPersistError { error, path }| (error, path))
+    });
+    let Err((error, whole)) = named else {
         return Ok(());
     };
-    let is_to_be_renamed = has_no_such_step(&err.error, to);
-    err.path.keep().map_err(|err| err.error)?;
-    match is_to_be_renamed {
-        true => TakenName::take(to)?.give_to(|| std::fs::rename(from, to)),
-        false => Err(err.error),
+    whole.keep().map_err(|err| err.error)?;
+    if !has_no_such_step(&error, to) {
+        return Err(error);
     }
+    TakenName::take(to)?.give_to(|| {
+        while_held((), |()| std::fs::rename(from, to).map_err(|err| (err, ())))
+            .map_err(|(error, ())| error)
+    })
+}
+
+/// Rename `whole` with `rename`, which gives it back with its error, and do so again for as
+/// long as somebody has one of the two files open, but not for ever.
+///
+/// Windows renames no file that is open, and none over one that is. Another writer has the file
+/// open for a moment, and so has a virus scanner that looks at whatever is new.
+fn while_held<W, T>(
+    mut whole: W,
+    rename: impl Fn(W) -> Result<T, (io::Error, W)>,
+) -> Result<T, (io::Error, W)> {
+    let give_up_at = Instant::now() + HELD_AT_MOST;
+    loop {
+        match rename(whole) {
+            Err((error, back)) if is_held(&error) && Instant::now() < give_up_at => whole = back,
+            renamed => return renamed,
+        }
+        std::thread::sleep(Duration::from_millis(5));
+    }
+}
+
+/// Whether a file was perhaps not renamed only because it is open. Windows says the same of a
+/// file that may never be replaced.
+fn is_held(error: &io::Error) -> bool {
+    const ACCESS_DENIED: i32 = 5;
+    const SHARING_VIOLATION: i32 = 32;
+    cfg!(windows)
+        && matches!(
+            error.raw_os_error(),
+            Some(ACCESS_DENIED | SHARING_VIOLATION)
+        )
 }
 
 /// A name that was free and is taken by an empty file now, so that nobody else takes it
@@ -157,7 +212,7 @@ pub fn replace_by<E: From<io::Error>>(
     write: impl FnOnce(&Path) -> Result<(), E>,
 ) -> Result<bool, E> {
     put(path, &mut tempfile::Builder::new(), write, |whole| {
-        whole.persist(path)
+        name_over(whole, path)
     })
 }
 

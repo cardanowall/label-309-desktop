@@ -179,11 +179,9 @@ fn a_database_that_may_only_be_read_is_not_opened() {
 /// Overwrite `len` bytes of the database file at `offset` with garbage.
 fn damage(dir: &TempDir, offset: u64, len: usize) {
     use std::io::{Seek, SeekFrom, Write};
-    fixtures::wait_until_closed(dir.path());
-    let mut file = std::fs::File::options()
-        .write(true)
-        .open(dir.path().join(USER_FILE))
-        .unwrap();
+    let file = dir.path().join(USER_FILE);
+    fixtures::wait_until_closed(&file);
+    let mut file = std::fs::File::options().write(true).open(file).unwrap();
     file.seek(SeekFrom::Start(offset)).unwrap();
     file.write_all(&vec![0xA5; len]).unwrap();
 }
@@ -244,7 +242,9 @@ fn the_records_are_started_anew_whatever_is_wrong_with_them() {
         providers::insert(&db.get().unwrap(), &provider("p", true)).unwrap();
         take(&db, &[Fixture::open(b"a").row(&tx(1), 1)]);
         drop(db);
-        spoil(&dir.path().join("records.db"));
+        let file = dir.path().join("records.db");
+        fixtures::wait_until_closed(&file);
+        spoil(&file);
 
         let db = Database::open(dir.path()).expect("opens without the records");
         let conn = db.get().unwrap();
@@ -326,8 +326,10 @@ fn a_log_without_its_database_is_not_thrown_away() {
         let dir = TempDir::new().unwrap();
         let log = dir.path().join(format!("{USER_FILE}-wal"));
         drop(Database::open(dir.path()).unwrap());
+        let file = dir.path().join(USER_FILE);
+        fixtures::wait_until_closed(&file);
         std::fs::write(&log, b"the last changes").unwrap();
-        spoil(&dir.path().join(USER_FILE));
+        spoil(&file);
         let err = Database::open(dir.path()).err().expect("must not open");
         assert!(matches!(err, OpenError::Damaged(_)), "{err:?}");
         assert_eq!(std::fs::read(&log).unwrap(), b"the last changes");
@@ -354,6 +356,7 @@ fn a_copy_without_its_original_is_not_covered_by_an_empty_database() {
     providers::insert(&db.get().unwrap(), &provider("p", true)).unwrap();
     db.copy_if_changed().unwrap();
     drop(db);
+    fixtures::wait_until_closed(&dir.path().join(USER_FILE));
     for suffix in FILE_SUFFIXES {
         let _ = std::fs::remove_file(dir.path().join(format!("{USER_FILE}{suffix}")));
     }

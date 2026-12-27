@@ -53,11 +53,12 @@ pub fn database() -> (TempDir, Database) {
     (dir, db)
 }
 
-/// Wait until nobody has the user's data in `data_dir` open, before its file is changed by
-/// hand. The pool of a `Database` that is gone may close a connection a moment later, in a
-/// thread of its own, and while one is open, SQLite goes by what it remembers of the file.
-pub fn wait_until_closed(data_dir: &Path) {
-    let conn = Connection::open(data_dir.join("user.db")).unwrap();
+/// Wait until nobody has the database in `file` open, before that is changed by hand. The
+/// pool of a `Database` that is gone may close a connection a moment later, in a thread of
+/// its own. While one is open, SQLite goes by what it remembers of the file, and Windows does
+/// not delete it.
+pub fn wait_until_closed(file: &Path) {
+    let conn = Connection::open(file).unwrap();
     let give_up_at = Instant::now() + Duration::from_secs(10);
     // The write-ahead log can only be left by who has the file alone.
     let is_alone = || {
@@ -70,6 +71,18 @@ pub fn wait_until_closed(data_dir: &Path) {
         assert!(Instant::now() < give_up_at, "it is still open");
         std::thread::sleep(Duration::from_millis(1));
     }
+}
+
+/// Give the file at `path` a length that takes no room on the disk, but all of it in memory.
+pub fn stretch(path: &Path, len: u64) {
+    // Windows has to be told that a file may have holes.
+    if cfg!(windows) {
+        let mut tell = std::process::Command::new("fsutil");
+        let told = tell.args(["sparse", "setflag"]).arg(path).status();
+        assert!(told.unwrap().success());
+    }
+    let file = std::fs::File::options().write(true).open(path).unwrap();
+    file.set_len(len).unwrap();
 }
 
 /// When the block at `height` was made (unix seconds).

@@ -244,7 +244,9 @@ fn read_and_dismissed_are_marks_of_the_message_and_survive_new_records() {
     // The records are read again from nothing, for instance after damage.
     drop(conn);
     drop(db);
-    std::fs::remove_file(dir.path().join("records.db")).unwrap();
+    let records = dir.path().join("records.db");
+    crate::fixtures::wait_until_closed(&records);
+    std::fs::remove_file(records).unwrap();
     let db = Database::open(dir.path()).unwrap();
     receive(&db, 2, 20, &[], &[(0, "me")]);
     receive(&db, 1, 10, &[], &[(0, "me")]);

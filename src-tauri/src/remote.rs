@@ -34,8 +34,9 @@ const FOLDER: &str = "CW_E2E_FOLDER";
 /// Names the address that stands for every public server: what is asked of
 /// `https://host/path` is asked of `<address>/host/path`.
 const PUBLIC_SERVERS: &str = "CW_E2E_PUBLIC_SERVERS";
-/// The file in [`FOLDER`] where every start of the app leaves its version, on a line of its
-/// own. An app that was replaced is started again by the system, and not by the test.
+/// The file in [`FOLDER`] where every start of the app leaves its version and the number of
+/// its process, on a line of their own. An app that was replaced is started again by the
+/// system, and not by the test.
 const STARTS: &str = "starts";
 /// Set to show the window, which otherwise stays hidden.
 const SHOW: &str = "CW_E2E_SHOW";
@@ -156,7 +157,12 @@ fn note_the_start<R: Runtime>(app: &App<R>) {
         .append(true)
         .open(starts);
     let version = &app.package_info().version;
-    writeln!(file.expect("a file for the starts"), "{version}").expect("the start is noted");
+    // In one write, or it could be read when only a part of it is there.
+    let start = format!("{version} {}\n", std::process::id());
+    let noted = file
+        .expect("a file for the starts")
+        .write_all(start.as_bytes());
+    noted.expect("the start is noted");
 }
 
 /// Where the app keeps its files (see `paths`).

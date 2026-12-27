@@ -209,9 +209,7 @@ mod tests {
         let path = vault_path(dir.path());
         let bytes = file().encode();
         std::fs::write(&path, &bytes).unwrap();
-        // A file of this length takes no room on the disk, and all of it in memory.
-        let longer = File::options().write(true).open(&path).unwrap();
-        longer.set_len(1 << 40).unwrap();
+        crate::fixtures::stretch(&path, 1 << 40);
         assert_eq!(VaultFile::read(dir.path()), Err(VaultError::VaultCorrupt));
 
         std::fs::remove_file(&path).unwrap();

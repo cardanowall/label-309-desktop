@@ -588,6 +588,8 @@ mod tests {
         assert!(names_in(&data.path().join(NOTES_DIR)).is_empty());
     }
 
+    /// Windows lets no folder go in which a file is open, so there it cannot be played.
+    #[cfg(unix)]
     #[test]
     fn a_save_whose_disk_went_away_is_cleaned_up_when_it_is_back() {
         let (data, disk) = (TempDir::new().unwrap(), TempDir::new().unwrap());

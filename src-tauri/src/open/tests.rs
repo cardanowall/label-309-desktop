@@ -451,10 +451,12 @@ impl Device {
     }
 
     /// How many files opens left in the folder they work in. Decrypted content is never
-    /// there under a name, so it does not count even while it is open.
+    /// there under a name, or, on Windows, under none that anybody else can open it by, so it
+    /// does not count even while it is open.
     fn left(&self) -> usize {
         std::fs::read_dir(self.dir.path().join(OPEN_SCRATCH_DIR))
             .expect("scratch folder")
+            .filter(|entry| std::fs::File::open(entry.as_ref().unwrap().path()).is_ok())
             .count()
     }
 }

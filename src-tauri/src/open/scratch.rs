@@ -312,8 +312,8 @@ mod tests {
         let dir = TempDir::new().unwrap();
         let scratch = OpenScratch::new(dir.path()).unwrap();
         let break_off = |of: &str, len: u64| {
-            let mut file = scratch.file_for(&uris(of)).unwrap();
-            file.file().set_len(len).unwrap();
+            let file = scratch.file_for(&uris(of)).unwrap();
+            crate::fixtures::stretch(&file.name.path, len);
             scratch.keep_unfinished(&uris(of), file);
         };
         let left = |of| scratch.beginning_of_unfinished(&uris(of), 5).is_some();

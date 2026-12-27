@@ -104,6 +104,8 @@ function GenerateBody({
   // Counts the requests to the core. Only the latest one decides the phase; the
   // answer to a superseded one is dropped.
   const lastRequest = useRef(0);
+  // The last save that was asked for. It goes on when the dialog closes.
+  const save = useRef<Promise<unknown> | null>(null);
 
   const advance = useCallback(async (request: () => Promise<Phase>): Promise<void> => {
     lastRequest.current += 1;
@@ -142,7 +144,12 @@ function GenerateBody({
   const token = candidateOf(phase)?.token ?? null;
   useEffect(() => {
     if (token === null) return;
-    return () => discard(token);
+    return () => {
+      // A candidate that is being saved is needed until that has ended. Without it nothing
+      // would be saved, and the user would have the backup of an identity that is not there.
+      if (save.current === null) discard(token);
+      else void save.current.then(() => discard(token));
+    };
   }, [token]);
 
   if (phase.kind === 'expired') {
@@ -167,6 +174,7 @@ function GenerateBody({
       <SavePhase
         token={candidate.token}
         seed={phase.seed}
+        onSaving={(asked) => (save.current = asked)}
         onChanged={onChanged}
         onClose={onClose}
         onExpired={() => setPhase({ kind: 'expired' })}
@@ -238,12 +246,14 @@ function GenerateBody({
 function SavePhase({
   token,
   seed,
+  onSaving,
   onChanged,
   onClose,
   onExpired,
 }: {
   readonly token: string;
   readonly seed: string;
+  readonly onSaving: (save: Promise<unknown>) => void;
   readonly onChanged: () => void;
   readonly onClose: () => void;
   readonly onExpired: () => void;
@@ -282,7 +292,9 @@ function SavePhase({
     setBusy(true);
     setDeclined(false);
     setFailure(null);
-    const result = await settled(commands.commitCandidateIdentity(token, label.trim()));
+    const save = settled(commands.commitCandidateIdentity(token, label.trim()));
+    onSaving(save);
+    const result = await save;
     if (isOk(result)) {
       onChanged();
       onClose();
@@ -299,7 +311,7 @@ function SavePhase({
       setFailure(vaultErrorKey(result.error.code));
     }
     setBusy(false);
-  }, [busy, savedConfirmed, token, label, onChanged, onClose, onExpired]);
+  }, [busy, savedConfirmed, token, label, onSaving, onChanged, onClose, onExpired]);
 
   return (
     <div className="flex flex-col gap-4" data-testid="generate-save">

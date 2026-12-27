@@ -475,7 +475,12 @@ fn an_opened_document_reaches_nobody() {
     ada.keep_the_policy(false);
     assert_eq!(what_gets_out(&ada, &world, AS_IT_IS), nothing);
     let out = what_gets_out(&ada, &world, AS_A_PAGE);
-    for what in ["bell", "image", "message", "onload", "ran"] {
+    // The WebView of Windows connects to no address ahead of a request.
+    let bell = (!cfg!(windows)).then_some("bell");
+    for what in ["image", "message", "onload", "ran"]
+        .into_iter()
+        .chain(bell)
+    {
         assert!(
             out.iter().any(|it| it == what),
             "{what} is not among {out:?}"
