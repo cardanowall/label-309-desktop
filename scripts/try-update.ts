@@ -51,6 +51,13 @@ async function until<T>(what: string, look: () => Promise<T | null> | T | null):
     await sleep(100);
   }
 }
+const isRunning = (id: number): boolean => {
+  try {
+    return process.kill(id, 0);
+  } catch {
+    return false;
+  }
+};
 const run = (args: readonly string[], env: NodeJS.ProcessEnv = {}): void =>
   void execFileSync(process.execPath, [CLI, ...args], {
     cwd: ROOT,
@@ -79,14 +86,25 @@ interface System {
   pack(built: string, to: string): void;
   // Installs what was built, and says what to start.
   install(built: string): string;
-  uninstall(): void;
+  // Whether there was an app that an uninstaller removes. It closes one that runs.
+  uninstall(): boolean;
 }
 
 const INSTALLED = join(WORK, 'installed');
+const ON_WINDOWS = join(INSTALLED, 'cardanowall-desktop.exe');
 // What only the app of this run looks at, and stops without.
 const FOR_THE_USER = ['CW_E2E_FOLDER', 'CW_E2E_PUBLIC_SERVERS'] as const;
 const reg = (does: 'add' | 'delete', ...what: readonly string[]): void =>
   void execFileSync('reg', [does, 'HKCU\\Environment', ...what, '/f']);
+// Runs an installer or an uninstaller. It takes everything after `names` as the folder, and no
+// quotes around it.
+function nsis(program: string, names: string): void {
+  const { status, error } = spawnSync(program, ['/S', `${names}${INSTALLED}`], {
+    timeout: PATIENCE,
+    windowsVerbatimArguments: true,
+  });
+  if (status !== 0) throw error ?? new Error(`${basename(program)} ended with ${status}`);
+}
 const LINUX = process.arch === 'arm64' ? 'aarch64' : 'x86_64';
 const SYSTEMS: Partial<Record<NodeJS.Platform, System>> = {
   darwin: {
@@ -102,7 +120,7 @@ const SYSTEMS: Partial<Record<NodeJS.Platform, System>> = {
       cpSync(built, to, { recursive: true, verbatimSymlinks: true });
       return join(to, 'Contents/MacOS/cardanowall-desktop');
     },
-    uninstall() {},
+    uninstall: () => false,
   },
   linux: {
     bundle: 'appimage',
@@ -114,29 +132,26 @@ const SYSTEMS: Partial<Record<NodeJS.Platform, System>> = {
       chmodSync(to, 0o755);
       return to;
     },
-    uninstall() {},
+    uninstall: () => false,
   },
   win32: {
     bundle: 'nsis',
     package: PACKAGES['x86_64-pc-windows-msvc'][0],
     pack: (built, to) => cpSync(built, to),
     install(built) {
-      // The installer takes everything after `/D=` as the folder, and no quotes around it.
-      const { status, error } = spawnSync(built, ['/S', `/D=${INSTALLED}`], {
-        timeout: PATIENCE,
-        windowsVerbatimArguments: true,
-      });
-      if (status !== 0) throw error ?? new Error(`the installer ended with ${status}`);
+      nsis(built, '/D=');
       // An installer with the rights of an administrator, as on a computer of GitHub, starts
       // the app without them, and with the environment of the user instead of its own.
       for (const name of FOR_THE_USER) reg('add', '/v', name, '/d', APART[name]);
-      return join(INSTALLED, 'cardanowall-desktop.exe');
+      return ON_WINDOWS;
     },
     uninstall() {
-      const uninstaller = join(INSTALLED, 'uninstall.exe');
-      if (!existsSync(uninstaller)) return;
-      execFileSync(uninstaller, ['/S'], { timeout: PATIENCE });
+      if (!existsSync(ON_WINDOWS)) return false;
+      // Without the folder it goes on as a copy of itself, and is still at it when this one has
+      // ended. With it, it leaves itself.
+      nsis(join(INSTALLED, 'uninstall.exe'), '_?=');
       for (const name of FOR_THE_USER) reg('delete', '/v', name);
+      return true;
     },
   },
 };
@@ -238,6 +253,33 @@ class App {
   }
 }
 
+// Another program that has a file open, as a virus scanner may. It ends with this one.
+class Reader {
+  readonly #process;
+  #isOpen = false;
+  #hasEnded = false;
+
+  constructor(file: string) {
+    const script = `fs.openSync(${JSON.stringify(file)}); console.log(); process.stdin.resume()`;
+    const stdio = ['pipe', 'pipe', 'inherit'] as const;
+    this.#process = spawn(process.execPath, ['-e', script], { stdio: [...stdio] });
+    this.#process.stdout.on('data', () => void (this.#isOpen = true));
+    this.#process.on('exit', () => void (this.#hasEnded = true));
+  }
+
+  async opens(): Promise<void> {
+    await until('the file is open', () => this.#isOpen || null);
+  }
+
+  async end(): Promise<void> {
+    // What has happened to it is known a moment later.
+    await sleep(1000);
+    if (this.#hasEnded) throw new Error('a program that had the file of the app open was closed');
+    this.#process.stdin.end();
+    await until('that program has ended', () => this.#hasEnded || null);
+  }
+}
+
 rmSync(WORK, { recursive: true, force: true });
 for (const folder of [HOME, INSTALLED]) mkdirSync(folder, { recursive: true });
 
@@ -281,6 +323,9 @@ try {
   stable = { version: NEW, platforms };
 
   const program = system.install(older);
+  // It is closed neither for the new version nor by the uninstaller.
+  const reader = new Reader(program);
+  await reader.opens();
   app = new App(program);
   const before = await app.version();
   if (before !== OLD) throw new Error(`version ${before} was installed, and not ${OLD}`);
@@ -303,22 +348,44 @@ try {
     const all = readFileSync(join(APART.CW_E2E_FOLDER, 'starts'), 'utf8').trim().split('\n');
     return all.length > 1 ? all.map((start) => start.split(' ')) : null;
   });
-  // The new one ends by itself where it has no input, or that of the old one. On Windows it has
-  // a console of its own, in which nobody types anything.
+  // The new one ends by itself: it has no input, or that of the old one. Until then it has the
+  // folder of the data.
   await app.end();
-  if (process.platform === 'win32') process.kill(Number(starts.at(-1)![1]));
+  await until('the new version has ended', () =>
+    isRunning(Number(starts.at(-1)![1])) ? null : true,
+  );
   const versions = starts.map(([version]) => version).join();
   if (versions !== `${OLD},${NEW}`) throw new Error(`these have started: ${versions}`);
   console.log(`Version ${NEW} has started by itself.`);
 
   app = new App(program);
   const after = await app.version();
-  await app.end();
   if (after !== NEW) throw new Error(`version ${after} is there, and not ${NEW}`);
   console.log(`Version ${NEW} is in the place of ${OLD}.`);
+
+  if (system.uninstall()) {
+    const closed = await Promise.race([app.ended.then(() => true), sleep(1000)]);
+    if (closed !== true) throw new Error('the uninstaller has not closed the app');
+    if (existsSync(program)) throw new Error('the uninstaller has left the app');
+    console.log('The uninstaller has closed the app and removed it.');
+  }
+  await app.end();
+  await reader.end();
+  console.log('A program that had the file of the app open was left alone.');
 } finally {
   app?.kill();
   server.close();
   system.uninstall();
 }
-rmSync(WORK, { recursive: true, force: true });
+// Windows removes no file that is open, and what an app has started for its window ends a moment
+// after it.
+await until('the folder of the run is free', () => {
+  try {
+    rmSync(WORK, { recursive: true, force: true });
+    return true;
+  } catch {
+    return null;
+  }
+});
+// What is still waited for, although it is not needed any more, would hold up the end.
+process.exit();

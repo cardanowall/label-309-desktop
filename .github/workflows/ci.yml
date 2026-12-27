@@ -63,16 +63,20 @@ jobs:
         run: node ../scripts/licenses.ts --check
       # Some of the code is only in a release.
       - run: cargo clippy --locked --release -- -D warnings
-      # Each of these says something of its own, so all of them run whatever failed before.
+      # Each of these says something of its own, so all of them run whatever failed before. One
+      # that hangs is ended before the whole job is, or there could be no log to read.
       - run: cargo test --locked
         if: ${{ !cancelled() }}
+        timeout-minutes: 25
 
       # The app itself, as two users have it. See the README.
       - name: Two users
         if: ${{ !cancelled() }}
+        timeout-minutes: 10
         run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} cargo test --locked --features e2e --test journey
 
       # Installs an app from its package and has it replaced by a newer one.
       - name: A new version
         if: ${{ !cancelled() }}
+        timeout-minutes: 15
         run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} node ../scripts/try-update.ts

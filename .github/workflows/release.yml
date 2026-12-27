@@ -93,7 +93,13 @@ jobs:
           $installed = "$env:RUNNER_TEMP\installed"
           $install = Start-Process $setup -ArgumentList '/S', "/D=$installed" -Wait -PassThru
           if ($install.ExitCode -ne 0) { throw "the installer ended with $($install.ExitCode)" }
-          if (-not (Test-Path "$installed\cardanowall-desktop.exe")) { throw 'the app is not there' }
+          $app = "$installed\cardanowall-desktop.exe"
+          if (-not (Test-Path $app)) { throw 'the app is not there' }
+          # What the file says it is: 2 is a program with windows, and 3 one with a console.
+          $bytes = [IO.File]::ReadAllBytes($app)
+          $header = [BitConverter]::ToInt32($bytes, 0x3c)
+          $kind = [BitConverter]::ToUInt16($bytes, $header + 0x5c)
+          if ($kind -ne 2) { throw "Windows opens a console beside the app ($kind)" }
           Start-Process "$installed\uninstall.exe" -ArgumentList '/S' -Wait
 
       - run: node scripts/release.ts collect "$TARGET" packages
