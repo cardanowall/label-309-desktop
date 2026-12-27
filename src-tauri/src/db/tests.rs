@@ -391,6 +391,7 @@ fn a_file_without_a_table_is_not_taken_for_whole() {
         conn.execute(&format!("DROP TABLE {table}"), []).unwrap();
     };
     drop_table("records.db", "record_body");
+    fixtures::wait_until_closed(&dir.path().join("records.db"));
     let db = Database::open(dir.path()).unwrap();
     assert_eq!(take(&db, &[Fixture::open(b"a").row(&tx(1), 1)]).inserted, 1);
     drop(db);
@@ -409,6 +410,8 @@ fn records_found_damaged_while_in_use_are_read_anew_after_the_next_start() {
     take(&db, &[Fixture::open(b"a").row(&tx(1), 1)]);
     db.renew_records_at_next_start();
     drop(db);
+    // The app that starts next is another process, and the one before it has ended.
+    fixtures::wait_until_closed(&dir.path().join("records.db"));
     for inserted in [1, 0] {
         let db = Database::open(dir.path()).unwrap();
         let taken = take(&db, &[Fixture::open(b"a").row(&tx(1), 1)]);
