@@ -29,10 +29,12 @@ runs:
     - name: Libraries of the system
       if: inputs.rust == 'true' && runner.os == 'Linux'
       shell: bash
+      # GStreamer needs `libunwind-dev`, which cannot be there together with the one of LLVM that
+      # GitHub has on Ubuntu 22.04. Only if it is asked for by name does it take that one's place.
       run: |
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends \
           build-essential file libayatana-appindicator3-dev libgtk-3-dev librsvg2-dev \
           libssl-dev libwebkit2gtk-4.1-dev libxdo-dev patchelf rpm xdg-utils xvfb \
           gstreamer1.0-libav gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
-          libgstreamer-plugins-base1.0-dev libgstreamer1.0-dev
+          libgstreamer-plugins-base1.0-dev libgstreamer1.0-dev libunwind-dev

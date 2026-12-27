@@ -1,6 +1,9 @@
 # Builds, signs and gives out the version of a tag. RELEASING.md says what has to be there
 # before, and what to do when something goes wrong.
 #
+# Started by hand, it only tests and builds: a trial of all that comes before the signing, for a
+# version that has no tag yet.
+#
 # The jobs that run the code of other people (compilers, bundlers, hundreds of libraries) have
 # no secret. The key that makes an installed app take a new version is only in a job that
 # installs nothing and runs no code but that of this repository, and which somebody has to allow
@@ -10,6 +13,11 @@ name: release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The tag that the version is going to have (v1.2.0)
+        required: true
 
 permissions:
   contents: read
@@ -32,8 +40,10 @@ jobs:
         with:
           node-version-file: .nvmrc
       - id: check
+        env:
+          VERSION: ${{ inputs.version || github.ref_name }}
         run: |
-          channel=$(node scripts/release.ts check "$GITHUB_REF_NAME")
+          channel=$(node scripts/release.ts check "$VERSION")
           echo "channel=$channel" >> "$GITHUB_OUTPUT"
 
   ci:
@@ -111,7 +121,9 @@ jobs:
           # As long as the jobs after it can be repeated.
           retention-days: 30
 
+  # Nothing from here on happens in a trial.
   sign:
+    if: github.event_name == 'push'
     needs: [check, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 15

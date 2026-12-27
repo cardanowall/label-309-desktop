@@ -109,11 +109,14 @@ no secret back, so what is stored there is not a copy.
    versions, installs the older one and has it replaced by the newer.
 4. Ask whether all of it is ready: `node scripts/release.ts check v1.2.0`. The workflow asks
    the same first.
-5. Push the tag: `v1.2.0`.
-6. Once everything is built, GitHub asks you to allow the signing. Before you do, install the
+5. Start the workflow [`release`](.github/workflows/release.yml) by hand on `main`, with the tag
+   that the version is going to have. It tests and builds everything as for a release, and stops
+   before the signing. A tag is never moved, so whatever fails after it costs the version its number.
+6. Push the tag: `v1.2.0`.
+7. Once everything is built, GitHub asks you to allow the signing. Before you do, install the
    packages by hand on each system: they are among the artifacts of the run by then. What comes
    next is the release, whose files stay as they are.
-7. At the end GitHub asks you to allow the word to the apps. Until then no app is offered the
+8. At the end GitHub asks you to allow the word to the apps. Until then no app is offered the
    version.
 
 The first version of all needs nothing more. The channel that has no version yet gets a file that

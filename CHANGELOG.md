@@ -3,7 +3,7 @@
 What is new in each version of the app, for the people who use it. The versions follow
 [Semantic Versioning](https://semver.org).
 
-## [1.0.0-beta.1]
+## [1.0.0-beta.2]
 
 The first version, to try out. Save the seeds of your identities to files before you rely on it.
 
