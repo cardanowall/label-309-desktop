@@ -149,19 +149,19 @@ mod tests {
         let dir = tempfile::TempDir::new().unwrap();
         let folder = DataFolder::claim(&paths_in(dir.path())).unwrap();
         std::fs::create_dir(folder.data().join("inner")).unwrap();
-        let mut inside = vec![
+        let inside = [
             folder.data().join("identities.vault"),
             folder.data().join("inner/new"),
             folder.cache().join("new"),
             dir.path().join("cache/../data/new"),
         ];
+        for path in inside {
+            assert!(folder.holds(&path), "{}", path.display());
+        }
         #[cfg(unix)]
         {
             std::os::unix::fs::symlink(folder.data(), dir.path().join("link")).unwrap();
-            inside.push(dir.path().join("link/new"));
-        }
-        for path in inside {
-            assert!(folder.holds(&path), "{}", path.display());
+            assert!(folder.holds(&dir.path().join("link/new")));
         }
         for path in ["new", "data", "missing/new"] {
             assert!(!folder.holds(&dir.path().join(path)), "{path}");

@@ -43,7 +43,8 @@ struct State {
     files: BTreeMap<String, Vec<u8>>,
     records: Vec<Published>,
     tip: u64,
-    /// When the first block was made, long enough ago that no block is of the future.
+    /// When the first block was made: long enough ago that no block is of the future, and not
+    /// so long that a message in one is no news any more.
     begun: u64,
     knocks: Vec<String>,
     /// All that was in the requests, one after the other: what each asked for, its headers
@@ -78,7 +79,7 @@ impl World {
             files: BTreeMap::new(),
             records: Vec::new(),
             tip: FIRST_BLOCK,
-            begun: now.as_secs() - 3600,
+            begun: now.as_secs() - 1800,
             knocks: Vec::new(),
             heard: Vec::new(),
             is_gateway_gone: false,

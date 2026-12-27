@@ -36,11 +36,11 @@
       "channels": {
         "stable": {
           "endpoint": "https://cardanowall.github.io/label-309-desktop/stable-1.json",
-          "pubkey": ""
+          "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVCNTQ2ODQ4M0RCNzEwQ0QKUldUTkVMYzlTR2hVNjBybDNqVkZDbnRUb25QMEhucmVPV3BveXRzbUdvQzhVVWdXOU96M2hYV2QK"
         },
         "beta": {
           "endpoint": "https://cardanowall.github.io/label-309-desktop/beta-1.json",
-          "pubkey": ""
+          "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDA3MzRFODcxNjlGNEE2QUUKUldTdXB2UnBjZWcwQjRqVGVKdEJsVXZrY0xBeUVEeVVkakJ1WDZkYU9mWTE2MDZ1OE41NEFYb2gK"
         }
       }
     }
