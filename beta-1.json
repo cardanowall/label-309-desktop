@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0-beta.2",
+  "pub_date": "2026-12-28T09:15:08.316Z",
+  "platforms": {
+    "darwin-aarch64-app": {
+      "url": "https://github.com/cardanowall/label-309-desktop/releases/download/v1.0.0-beta.2/cardanowall-desktop-1.0.0-beta.2-macos.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBvZiBhbiB1cGRhdGUKUlVTdXB2UnBjZWcwQnlXZ21YL1huOWM3RW5xOE5GWWJaTkpqQTBPK3VxcERGYUFDeXVEbk9FYVdkTXVUazNhYk9MR2s2czV2Wm8wY0YrMmdoOG9oeXpOVC9EWWZRQW1kNndRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDQ5MDI4CWZpbGU6Y2FyZGFub3dhbGwtZGVza3RvcC0xLjAuMC1iZXRhLjItbWFjb3MuYXBwLnRhci5negl2ZXJzaW9uOjEuMC4wLWJldGEuMgpWeW1iQkQrKy9obWdzeDFoYnBxUkZidThTdHBraGtpZEZCcFplSEdnVG1wVVYvMWJuK0NJSHpiM2QzZDhveTJhK0hHZUNiaWlXUllRMnFCUkJFQlpBZz09Cg=="
+    },
+    "darwin-x86_64-app": {
+      "url": "https://github.com/cardanowall/label-309-desktop/releases/download/v1.0.0-beta.2/cardanowall-desktop-1.0.0-beta.2-macos.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBvZiBhbiB1cGRhdGUKUlVTdXB2UnBjZWcwQnlXZ21YL1huOWM3RW5xOE5GWWJaTkpqQTBPK3VxcERGYUFDeXVEbk9FYVdkTXVUazNhYk9MR2s2czV2Wm8wY0YrMmdoOG9oeXpOVC9EWWZRQW1kNndRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDQ5MDI4CWZpbGU6Y2FyZGFub3dhbGwtZGVza3RvcC0xLjAuMC1iZXRhLjItbWFjb3MuYXBwLnRhci5negl2ZXJzaW9uOjEuMC4wLWJldGEuMgpWeW1iQkQrKy9obWdzeDFoYnBxUkZidThTdHBraGtpZEZCcFplSEdnVG1wVVYvMWJuK0NJSHpiM2QzZDhveTJhK0hHZUNiaWlXUllRMnFCUkJFQlpBZz09Cg=="
+    },
+    "windows-x86_64-nsis": {
+      "url": "https://github.com/cardanowall/label-309-desktop/releases/download/v1.0.0-beta.2/cardanowall-desktop-1.0.0-beta.2-windows-x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBvZiBhbiB1cGRhdGUKUlVTdXB2UnBjZWcwQnhkTnp2ZzdocTN5RmpCNitQYTVnSEhkR2pZb3lSSll5cWVWZmJlMzNNZmk4M0lUUGdOOTJSY3I4dzJSaDN2THF3TTk4RW5KUzRmUWpMZVV1ZFJ1bndFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDQ5MDI4CWZpbGU6Y2FyZGFub3dhbGwtZGVza3RvcC0xLjAuMC1iZXRhLjItd2luZG93cy14NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjAtYmV0YS4yCjZKb0NxQ3o2WVJ5OHF4VEZBUXF3OVRvRC9Wd1E5NEt6WTVTV1pWT2EwRzFiQlE1anNkSDlpTkJKMng5enpyNjA2ejFqUktuMTJoTG9xeVhseDIycEFBPT0K"
+    },
+    "linux-x86_64-appimage": {
+      "url": "https://github.com/cardanowall/label-309-desktop/releases/download/v1.0.0-beta.2/cardanowall-desktop-1.0.0-beta.2-linux-x64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBvZiBhbiB1cGRhdGUKUlVTdXB2UnBjZWcwQnloYkErdHVPWEQxQWlDZVU5S0dJaXczdHFacDg5ZitEZEkwNlZmZDRvQWZhaHdjUjEzVFc0RVluQ2hUOVlGV1QweVZ3ZVBhWUgrQ1VVWDQ1b2lDWXdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDQ5MDI4CWZpbGU6Y2FyZGFub3dhbGwtZGVza3RvcC0xLjAuMC1iZXRhLjItbGludXgteDY0LkFwcEltYWdlCXZlcnNpb246MS4wLjAtYmV0YS4yClBuSlp2VW1pbDdVeWpoYzlESlhHR2kxZlBEWDhJQm9icmF4U3BOU3MxWkdJczNXYVBKa0pybWNsTXZkYis2YjZNbjdscFlRVjJaY2FEWG1hVy9UQURnPT0K"
+    },
+    "linux-x86_64-deb": {
+      "url": "https://github.com/cardanowall/label-309-desktop/releases/download/v1.0.0-beta.2/cardanowall-desktop-1.0.0-beta.2-linux-x64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBvZiBhbiB1cGRhdGUKUlVTdXB2UnBjZWcwQnh4dkx6TUVZY1pNSzJWQnJPQXovN3JtK0w2QURndTBRU1RFcHhuQjRTSzUvc3lXTkU5eUtZclRDM0FTSXpSdUxpSEFSTUNLNk5zeDlpWDlRUnNmc1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDQ5MDI5CWZpbGU6Y2FyZGFub3dhbGwtZGVza3RvcC0xLjAuMC1iZXRhLjItbGludXgteDY0LmRlYgl2ZXJzaW9uOjEuMC4wLWJldGEuMgpEQjRCTFJGeXdxTGppUDJWazFhUlhJd09SYkt4K1BSUjRQdXluS0lRck1TZERsaUFjeUFkVWtZaXdMRnR0VnA5RVJkOFBpR05rOTdtTHdGWFp2bnBDUT09Cg=="
+    },
+    "linux-x86_64-rpm": {
+      "url": "https://github.com/cardanowall/label-309-desktop/releases/download/v1.0.0-beta.2/cardanowall-desktop-1.0.0-beta.2-linux-x64.rpm",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBvZiBhbiB1cGRhdGUKUlVTdXB2UnBjZWcwQjFWN0RSQ0xwMVB6dkNvT2pDTExjOVJGa1ZLVXZqODBpQVBFNXlYRFJaMmtTbWRtOE1EM01yT1Y1ZWVvV2M5QWIvVGJhbEc2RmtaQytJU1g4MXNOUXdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDQ5MDI5CWZpbGU6Y2FyZGFub3dhbGwtZGVza3RvcC0xLjAuMC1iZXRhLjItbGludXgteDY0LnJwbQl2ZXJzaW9uOjEuMC4wLWJldGEuMgpnTzNMdUF5WEUvOU5naURlTG5XaXoydXgzeWZULzBDajJaakp0S3R6SEM3a0NSK2dFSHBheUE3T1pqNFhSMThJRXhqcG1jSXpFR05uMFRRa2huaVpDQT09Cg=="
+    },
+    "linux-aarch64-appimage": {
+      "url": "https://github.com/cardanowall/label-309-desktop/releases/download/v1.0.0-beta.2/cardanowall-desktop-1.0.0-beta.2-linux-arm64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBvZiBhbiB1cGRhdGUKUlVTdXB2UnBjZWcwQjJmRzZkemxVeXdGaVkyRzNKMnIrM290ZlNudHpZdXJRYjFIUktza2NjWlM0SGpMVGo5dU9UQXZTUm84NG5KajhuWllsZ1pCTWY2ZlpWeXZ0OHpYQkFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDQ5MDI5CWZpbGU6Y2FyZGFub3dhbGwtZGVza3RvcC0xLjAuMC1iZXRhLjItbGludXgtYXJtNjQuQXBwSW1hZ2UJdmVyc2lvbjoxLjAuMC1iZXRhLjIKU3BYc3h5dzB0bVY4M0tROFV5SFNheGdtUWR2M0pnQ1VqOHZhWXF5N0xRQXhzTE8zY040amVxUkVxMkZ4VE5URDFJTFJpM0Rac1BhT29UYWZDQi91QUE9PQo="
+    },
+    "linux-aarch64-deb": {
+      "url": "https://github.com/cardanowall/label-309-desktop/releases/download/v1.0.0-beta.2/cardanowall-desktop-1.0.0-beta.2-linux-arm64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBvZiBhbiB1cGRhdGUKUlVTdXB2UnBjZWcwQjNwVjlVa0s2KzBOT2xseEtNVW1NOTJoakZlVGpJdGhxbzJoRm9xTERuZmNmNkNwQThhZjkzU1MzNno5UWtZUUNTZ1ByeExvajNZOVhqUU9qeWVHVGdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDQ5MDI5CWZpbGU6Y2FyZGFub3dhbGwtZGVza3RvcC0xLjAuMC1iZXRhLjItbGludXgtYXJtNjQuZGViCXZlcnNpb246MS4wLjAtYmV0YS4yCjdkUWdxdjNWVVFoQXZFTmdiZHhQbVdtTENhVGZZa0RBN2FiZmFJVWw0SU95K3BSZFlxTU1iL081Z1F0MnB5VkUvTkkyNUkrSTRab1N6RUFLZUorRkJBPT0K"
+    },
+    "linux-aarch64-rpm": {
+      "url": "https://github.com/cardanowall/label-309-desktop/releases/download/v1.0.0-beta.2/cardanowall-desktop-1.0.0-beta.2-linux-arm64.rpm",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBvZiBhbiB1cGRhdGUKUlVTdXB2UnBjZWcwQnd0NzRkQUYrT1hsb0ZLcVE5bnZES2NNRVZVbWloWkxCcTZuRU95Umt2eFhwazZQcmhIeWFnM04vL2tQYjFMdFd3T1hJZTVEcWl2SzRaclpzSDZIMndJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDQ5MDI5CWZpbGU6Y2FyZGFub3dhbGwtZGVza3RvcC0xLjAuMC1iZXRhLjItbGludXgtYXJtNjQucnBtCXZlcnNpb246MS4wLjAtYmV0YS4yCjNqMHR2QmgxWkRuMXBVS1lTZldTQnQ2Y1RTSTBVbDZjT3NaMHpqcm5jMGdZMisrcGdGdENvV3pDLytTNVFhSWs2Qk1kMEExTXkrKzRQN21PaC9FOERBPT0K"
+    }
+  }
+}
